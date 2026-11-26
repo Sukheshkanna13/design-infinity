@@ -1,0 +1,3 @@
+.page { padding: clamp(150px, 15vw, 220px) var(--gutter) clamp(100px, 10vw, 160px); }
+.inner { max-width: 1600px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px; }
+.head { display: flex; flex-direction: column; gap: 28px; }

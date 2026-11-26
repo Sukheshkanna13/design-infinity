@@ -1,0 +1,7 @@
+.img { object-fit: cover; }
+.empty {
+  position: absolute; inset: 0; display: flex; align-items: flex-end; padding: 20px;
+  background: var(--surface);
+  background-image: repeating-linear-gradient(135deg, rgba(242, 242, 239, 0.03) 0 1px, transparent 1px 14px);
+}
+.empty span { font-size: 11px; font-weight: 500; letter-spacing: 0.28em; text-transform: uppercase; color: var(--muted); }

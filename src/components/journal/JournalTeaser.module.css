@@ -1,0 +1,5 @@
+.section { padding: clamp(120px, 12vw, 180px) var(--gutter); border-top: 1px solid rgba(242, 242, 239, 0.12); }
+.inner { max-width: 1600px; margin: 0 auto; display: flex; flex-direction: column; gap: clamp(44px, 5vw, 72px); }
+.head { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 24px; }
+.title { display: flex; flex-direction: column; gap: 24px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 56px 20px; }

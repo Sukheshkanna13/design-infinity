@@ -1,0 +1,5 @@
+<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+  <rect width="64" height="64" rx="12" fill="#0A0A0B"/>
+  <text x="32" y="39" text-anchor="middle" font-family="Montserrat,Helvetica,Arial,sans-serif" font-size="24" font-weight="400" letter-spacing="4" fill="#F2F2EF">DI</text>
+  <rect x="20" y="46" width="24" height="1.5" fill="#77777C"/>
+</svg>

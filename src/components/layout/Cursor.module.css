@@ -1,0 +1,15 @@
+.ring {
+  position: fixed; left: 0; top: 0; z-index: 200; pointer-events: none;
+  width: 34px; height: 34px; border-radius: 50%;
+  border: 1px solid rgba(242, 242, 239, 0.45); background-color: rgba(242, 242, 239, 0);
+  display: flex; align-items: center; justify-content: center;
+  mix-blend-mode: difference; opacity: 0;
+  transform: translate3d(-100px, -100px, 0);
+  transition: width 0.7s var(--ease-out), height 0.7s var(--ease-out), background-color 0.5s, border-color 0.5s, opacity 0.4s;
+  will-change: transform;
+}
+.ring[data-mode='link'] { width: 58px; height: 58px; background-color: rgba(242, 242, 239, 0.08); border-color: rgba(242, 242, 239, 0.9); }
+.ring[data-mode='label'] { width: 104px; height: 104px; background-color: var(--ink); border-color: var(--ink); mix-blend-mode: normal; }
+.label { font-size: 10px; font-weight: 600; letter-spacing: 0.26em; padding-left: 0.26em; text-transform: uppercase; color: var(--bg); white-space: nowrap; opacity: 0; transition: opacity 0.3s; }
+.ring[data-mode='label'] .label { opacity: 1; }
+.dot { position: fixed; left: 0; top: 0; z-index: 201; width: 5px; height: 5px; border-radius: 50%; background: var(--ink); pointer-events: none; mix-blend-mode: difference; transform: translate3d(-100px, -100px, 0); transition: opacity 0.3s; }

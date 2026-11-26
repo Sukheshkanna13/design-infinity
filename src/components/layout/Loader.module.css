@@ -1,0 +1,14 @@
+.loader {
+  position: fixed; inset: 0; z-index: 100; background: var(--bg);
+  display: flex; flex-direction: column; justify-content: space-between;
+  padding: clamp(24px, 4vw, 56px);
+  transition: transform 1.3s var(--ease-io);
+}
+.loader[data-done] { transform: translate3d(0, -100%, 0); pointer-events: none; }
+.row { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; }
+.mark { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.4em; font-size: clamp(22px, 3.4vw, 48px); letter-spacing: 0.32em; font-weight: 300; }
+.mark b { font-weight: 700; }
+.foot { display: flex; flex-direction: column; gap: 18px; }
+.num { font-size: clamp(40px, 6vw, 96px); font-weight: 300; letter-spacing: -0.02em; line-height: 1; font-variant-numeric: tabular-nums; }
+.track { height: 1px; background: var(--line); }
+.bar { height: 1px; background: var(--ink); transform: scaleX(0); transform-origin: 0 50%; }

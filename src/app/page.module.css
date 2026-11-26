@@ -1,0 +1,2 @@
+.index { padding: 0 var(--gutter) clamp(120px, 12vw, 180px); }
+.indexInner { max-width: 1600px; margin: 0 auto; }

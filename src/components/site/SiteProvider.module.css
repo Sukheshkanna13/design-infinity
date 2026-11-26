@@ -1,0 +1,10 @@
+.curtain {
+  position: fixed; inset: 0; z-index: 95;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--surface); pointer-events: none;
+  transform: translate3d(0, 100%, 0);
+}
+.curtain[data-phase='in'] { transform: none; transition: transform 0.72s var(--ease-io); }
+.curtain[data-phase='out'] { transform: translate3d(0, -100%, 0); transition: transform 0.72s var(--ease-io); }
+.mark { font-size: 14px; font-weight: 300; letter-spacing: 0.32em; }
+.mark b { font-weight: 700; }
