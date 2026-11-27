@@ -114,14 +114,14 @@ export function RoomScene({ p, pal, sc, mx = 0, my = 0, mono = false }: { p: num
   const txt: CSSProperties = { color: '#9B9B9F', fontSize: fs, fontWeight: 500, letterSpacing: '.02em', whiteSpace: 'nowrap', lineHeight: 1 };
   const tick = (l: number, t: number, w: number, hh: number, key: string) => h('div', { key, style: P({ left: l, top: t, width: w, height: hh, background: '#9B9B9F', opacity: dimOp }) });
   const dims = [
-    h('div', { key: 'dim-title', style: P({ left: 0, top: -34 - fs * 2, width: 640, display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', opacity: dimOp }) }, [
-      h('span', { key: 'a', style: { fontSize: Math.round(15 * u), fontWeight: 500, color: '#F2F2EF', letterSpacing: '.2em', textTransform: 'uppercase' } }, 'Living room'),
+    h('div', { key: 'dim-title', style: P({ left: 0, top: -28 - fs * 1.5, width: 640, display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 16, opacity: dimOp }) }, [
+      h('span', { key: 'a', style: { fontSize: Math.round(13.5 * u), fontWeight: 500, color: '#F2F2EF', letterSpacing: '.16em', textTransform: 'uppercase', whiteSpace: 'nowrap' } }, 'Living room'),
       h('span', { key: 'b', style: txt }, '28.2 m²  ·  Plan 1:50'),
     ]),
-    tick(0, 462, 640, lw, 'b1'), tick(0, 455, lw, 15, 'b2'), tick(640 - lw, 455, lw, 15, 'b3'),
-    h('div', { key: 'bt', style: P({ left: 0, top: 472, width: 640, textAlign: 'center', opacity: dimOp, ...txt }) }, '6400'),
-    tick(-24, 0, lw, 440, 'l1'), tick(-31, 0, 15, lw, 'l2'), tick(-31, 440 - lw, 15, lw, 'l3'),
-    h('div', { key: 'lt', style: P({ left: -34 - fs * 4, top: 220 - fs / 2, width: fs * 3.6, textAlign: 'right', opacity: dimOp, ...txt }) }, '4400'),
+    tick(0, 458, 640, lw, 'b1'), tick(0, 452, lw, 13, 'b2'), tick(640 - lw, 452, lw, 13, 'b3'),
+    h('div', { key: 'bt', style: P({ left: 0, top: 468, width: 640, textAlign: 'center', opacity: dimOp, ...txt }) }, '6400'),
+    tick(-18, 0, lw, 440, 'l1'), tick(-24, 0, 13, lw, 'l2'), tick(-24, 440 - lw, 13, lw, 'l3'),
+    h('div', { key: 'lt', style: P({ left: -26 - fs * 3.4, top: 220 - fs / 2, width: fs * 3.2, textAlign: 'right', opacity: dimOp, ...txt }) }, '4400'),
     ...LABELS.map(([t, x, y], i) => h('div', { key: 'lb' + i, style: P({ left: x - 110, top: y - fs / 2, width: 220, textAlign: 'center', opacity: dimOp, transform: 'translateZ(3px)', ...txt, color: '#6E6E73', fontSize: Math.round(10.5 * u) }) }, t)),
     h('div', { key: 'win', style: P({ left: 648, top: 186, width: 6, height: 138, background: '#86868B', opacity: dimOp * 0.6, transform: 'translateZ(3px)' }) }),
     h('div', { key: 'door', style: P({ left: 40, top: 360, width: 80, height: 80, borderTopRightRadius: 80, boxShadow: 'inset -1px 1px 0 rgba(134,134,139,.8)', opacity: dimOp, transform: 'translateZ(3px)' }) }),

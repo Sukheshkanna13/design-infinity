@@ -6,6 +6,7 @@ export const SITE = {
   phoneHref: 'tel:+919884344501',
   email: 'info@designinfinity.co.in',
   whatsapp: 'https://wa.me/919884344501',
+  whatsappDefaultUrl: 'https://wa.me/919884344501?text=Hello%20Design%20Infinity%2C%20I%20would%20like%20to%20discuss%20a%20new%20project.',
   google: 'https://www.google.com/search?q=Design+Infinity+Chennai',
   rating: 4.9,
   reviewCount: 137,

@@ -46,7 +46,7 @@ export default function MenuOverlay() {
         <div className={styles.links}>
           <a href={SITE.phoneHref}>{SITE.phone}</a>
           <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
-          <a href={SITE.whatsapp} target="_blank" rel="noreferrer">WhatsApp ↗</a>
+          <a href={SITE.whatsappDefaultUrl} target="_blank" rel="noreferrer">WhatsApp ↗</a>
         </div>
       </div>
     </div>

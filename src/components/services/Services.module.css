@@ -1,14 +1,14 @@
 .svc { position: relative; height: 680vh; }
-.sticky { position: sticky; top: 0; height: 100vh; overflow: hidden; background: var(--bg); }
+.sticky { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: var(--bg); }
 .stage { position: absolute; left: 36%; right: 0; top: 70px; height: calc(100vh - 160px); pointer-events: none; }
 .layer { position: absolute; inset: 0; }
-.kicker { position: absolute; left: var(--gutter); top: 110px; }
+.kicker { position: absolute; left: var(--gutter); top: 108px; }
 
-.hud { position: absolute; right: var(--gutter); top: 110px; display: flex; align-items: center; gap: 14px; font-size: 11px; font-weight: 500; letter-spacing: 0.28em; text-transform: uppercase; color: var(--muted); }
+.hud { position: absolute; right: var(--gutter); top: 108px; display: flex; align-items: center; gap: 14px; font-size: 11px; font-weight: 500; letter-spacing: 0.28em; text-transform: uppercase; color: var(--muted); }
 .hudDot { width: 6px; height: 6px; border-radius: 50%; background: var(--ink); }
 .hudLive { color: var(--ink); }
 
-.copy { position: absolute; left: var(--gutter); top: 150px; bottom: 124px; width: min(470px, 32vw); display: flex; flex-direction: column; justify-content: space-between; gap: 24px; }
+.copy { position: absolute; left: var(--gutter); top: 148px; bottom: 120px; width: min(470px, 32vw); display: flex; flex-direction: column; justify-content: space-between; gap: 24px; }
 .tabs { display: flex; flex-direction: column; flex-wrap: wrap; gap: 4px 22px; }
 .tabs button { display: flex; align-items: baseline; gap: 18px; padding: 4px 0; text-align: left; color: #5c5c61; transition: color 0.8s var(--ease-out); }
 .tabs button[data-on] { color: var(--ink); }
@@ -45,11 +45,28 @@
 }
 
 @media (max-width: 759px) {
-  .svc { height: 560vh; }
-  .stage { left: 0; top: 120px; height: 40vh; }
+  .svc { height: 520vh; }
+  .sticky { display: flex; flex-direction: column; justify-content: space-between; padding: 78px var(--gutter) 16px; gap: 8px; }
+  .kicker { position: static; flex: none; }
   .hud { display: none; }
-  .copy { top: calc(40vh + 128px); bottom: 92px; width: calc(100% - 40px); }
-  .tabs { flex-direction: row; }
-  .step p, .scope, .enqLong, .railLabel { display: none; }
+  .stage { position: relative; left: auto; right: auto; top: auto; width: 100%; height: clamp(180px, 29vh, 265px); flex: none; }
+  .copy { position: relative; left: auto; top: auto; bottom: auto; width: 100%; flex: 1; min-height: 0; justify-content: space-between; gap: 10px; }
+  .tabs { flex-direction: row; flex-wrap: nowrap; align-items: baseline; gap: 14px; }
+  .tabs button { gap: 8px; min-width: 0; }
+  .tabN { font-size: 11px; }
+  .tabL { font-size: clamp(16px, 4.4vw, 22px); }
+  .bottom { gap: 12px; }
+  .step { gap: 8px; }
+  .step h3 { font-size: clamp(22px, 5.8vw, 30px); }
+  .step p { font-size: 13px; line-height: 1.48; }
+  .actions :global(.btn) { min-height: 44px; padding: 0 20px; font-size: 11px; letter-spacing: 0.2em; }
+  .scope, .enqLong, .railLabel { display: none; }
   .enqShort { display: inline; }
+  .rail { position: static; left: auto; right: auto; bottom: auto; flex: none; gap: 14px; padding-top: 4px; }
+  .railHead { font-size: 9px; letter-spacing: 0.16em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .railSteps button { min-height: 20px; padding-top: 6px; gap: 4px; }
+}
+
+@media (max-width: 759px) and (max-height: 700px) {
+  .step p { display: none; }
 }

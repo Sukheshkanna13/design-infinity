@@ -16,12 +16,12 @@ export default function ContactPage() {
           <Reveal className={styles.left}>
             <span className="eyebrow">Contact</span>
             <h1 className={styles.title}>Let’s design your space.</h1>
-            <p className={styles.lede}>Tell us about the space. A designer replies on WhatsApp within one working day, then calls at a time that suits you.</p>
+            <p className={styles.lede}>Share your layout or project scope below — a principal designer responds the same working day via WhatsApp or phone.</p>
             <dl className={styles.details}>
               <dt className="eyebrow">Studio</dt><dd>{SITE.address}</dd>
               <dt className="eyebrow">Phone</dt><dd><a href={SITE.phoneHref}>{SITE.phone}</a></dd>
               <dt className="eyebrow">Email</dt><dd><a href={`mailto:${SITE.email}`}>{SITE.email}</a></dd>
-              <dt className="eyebrow">WhatsApp</dt><dd><a href={SITE.whatsapp} target="_blank" rel="noreferrer">Message the studio ↗</a></dd>
+              <dt className="eyebrow">WhatsApp</dt><dd><a href={SITE.whatsappDefaultUrl} target="_blank" rel="noreferrer">Message the studio ↗</a></dd>
             </dl>
           </Reveal>
           <Reveal delay={150}>

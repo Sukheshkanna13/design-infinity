@@ -34,7 +34,7 @@ export default function AcrossRooms() {
   const narrow = vw < 760;
   const gap = narrow ? 14 : 28;
   const pad = Math.max(20, Math.min(56, vw * 0.04));
-  const cw = Math.round(narrow ? Math.min(vw * 0.6, ((vh - 230) / 2 - 34) / 0.75) : Math.max(200, Math.min(vw * 0.22, ((vh - 250) / 2 - 38) / 0.75)));
+  const cw = Math.round(narrow ? Math.max(150, Math.min(vw * 0.58, ((vh - 230) / 2 - 34) / 0.75)) : Math.max(200, Math.min(vw * 0.22, ((vh - 250) / 2 - 38) / 0.75)));
   const ch = Math.round(cw * 0.75);
   const off = Math.round((cw + gap) / 2);
   const cols = Math.ceil(ORDER.length / 2);

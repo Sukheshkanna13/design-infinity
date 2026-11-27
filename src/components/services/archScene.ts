@@ -75,10 +75,10 @@ export function ArchScene({ p, sc, mx = 0, my = 0 }: { p: number; sc: number; mx
       h('span', { key: 'a', style: { fontSize: Math.round(15 * u), fontWeight: 500, color: '#F2F2EF', letterSpacing: '.2em', textTransform: 'uppercase' } }, 'Site plan'),
       h('span', { key: 'b', style: txt }, '32.0 × 22.0 m  ·  1:200'),
     ]),
-    h('div', { key: 'b1', style: P({ left: 0, top: 462, width: 640, height: lw, background: '#9B9B9F', opacity: planOp }) }),
-    h('div', { key: 'bt', style: P({ left: 0, top: 472, width: 640, textAlign: 'center', opacity: planOp, ...txt }) }, '32 000'),
-    h('div', { key: 'l1', style: P({ left: -24, top: 0, width: lw, height: 440, background: '#9B9B9F', opacity: planOp }) }),
-    h('div', { key: 'lt', style: P({ left: -34 - fs * 4, top: 220 - fs / 2, width: fs * 3.6, textAlign: 'right', opacity: planOp, ...txt }) }, '22 000'),
+    h('div', { key: 'b1', style: P({ left: 0, top: 458, width: 640, height: lw, background: '#9B9B9F', opacity: planOp }) }),
+    h('div', { key: 'bt', style: P({ left: 0, top: 468, width: 640, textAlign: 'center', opacity: planOp, ...txt }) }, '32 000'),
+    h('div', { key: 'l1', style: P({ left: -18, top: 0, width: lw, height: 440, background: '#9B9B9F', opacity: planOp }) }),
+    h('div', { key: 'lt', style: P({ left: -24 - fs * 3.8, top: 220 - fs / 2, width: fs * 3.5, textAlign: 'right', opacity: planOp, ...txt }) }, '22 000'),
   ];
 
   const pool = h('div', { key: 'pool', style: P({ left: 168, top: 332, width: 232, height: 52, transform: 'translateZ(5.4px)', backgroundColor: `rgba(14,14,16,${t4.toFixed(3)})`, backgroundImage: `repeating-linear-gradient(90deg,rgba(242,242,239,${(0.08 * t4).toFixed(3)}) 0 1px,transparent 1px 14px)`, boxShadow: `inset 0 0 0 1px rgba(242,242,239,${(0.3 * t4).toFixed(3)})` }) });

@@ -9,7 +9,7 @@ export default function Footer() {
     <footer className={styles.footer}>
       <div className={styles.top}>
         <div className={styles.cta}>
-          <span className={styles.ask}>Have a space in mind?</span>
+          <span className={styles.ask}>Visit our Chennai studio or write to begin.</span>
           <TLink href="/contact" className="btn btn-ghost">Start a project <span>→</span></TLink>
         </div>
         <div className={styles.col}>
@@ -20,7 +20,7 @@ export default function Footer() {
           <span className={styles.head}>Contact</span>
           <a href={SITE.phoneHref}>{SITE.phone}</a>
           <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
-          <a href={SITE.whatsapp} target="_blank" rel="noreferrer">WhatsApp ↗</a>
+          <a href={SITE.whatsappDefaultUrl} target="_blank" rel="noreferrer">WhatsApp ↗</a>
         </div>
       </div>
       <div className={styles.word} aria-hidden><b>DESIGN</b><span>INFINITY</span></div>

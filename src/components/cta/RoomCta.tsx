@@ -3,23 +3,24 @@ import { useRef, useState } from 'react';
 import TLink from '@/components/site/TLink';
 import { useSite } from '@/components/site/SiteProvider';
 import { RoomScene, PALETTES } from './roomScene';
-import { SITE } from '@/data/site';
+import { PROJECT_TYPES_FOR_FORM } from '@/data/site';
+import { buildWhatsAppUrl, formatWhatsAppEnquiry, validateEnquiry, type EnquiryErrors } from '@/lib/enquiry';
 import { useFrame, useViewport } from '@/lib/hooks';
 import { clamp, easeInOut, mixHex } from '@/lib/motion';
 import { scrollToY } from '@/lib/scroll';
 import styles from './RoomCta.module.css';
 
 const STAGES = [
-  { label: 'Plan', title: 'Every room begins with a plan.', sub: 'Measured to the millimetre. Furniture placed for the way you live, before anything is bought.' },
-  { label: 'Volume', title: 'Proportion, before colour.', sub: 'Walls, joinery and furniture take their true size, so scale is settled first.' },
-  { label: 'Material', title: 'Then, material.', sub: 'Oak, linen, stone and metal, chosen together. Try a palette.' },
-  { label: 'Light', title: 'Light finishes it.', sub: 'Daylight by day, layered lamps by night. Every room is lit three ways.' },
-  { label: 'Yours', title: 'Your room is next.', sub: 'Tell us about the space. A designer replies on WhatsApp within one working day.' },
+  { label: 'Brief', title: 'Share your layout.', sub: 'Begin with a floor plan, a bare shell or an empty plot — one studio carries your project from concept to site.' },
+  { label: 'Scale', title: 'Settled in 3D first.', sub: 'Proportion, storage clearances and circulation lines are locked in full scale before work begins on site.' },
+  { label: 'Palette', title: 'Choose your mood.', sub: 'Switch timber, upholstery and stone palettes below to test what fits your home.' },
+  { label: 'Site', title: 'Built across 4 cities.', sub: 'Dedicated working drawings, curated sourcing and site supervision across Chennai, Bangalore, Erode and Yercaud.' },
+  { label: 'Connect', title: 'Book via WhatsApp.', sub: 'Send your brief and chosen palette straight to our design desk.' },
 ];
 
 /**
- * Closing 3D-room scroll section. Reused at the bottom of Home and Contact.
- * variant="contact" swaps the final CTA to scroll back up to the form.
+ * Closing 3D-room configurator & WhatsApp brief section.
+ * Reused at the bottom of Home and Contact with stage-aware content and validation.
  */
 export default function RoomCta({ variant = 'home' }: { variant?: 'home' | 'contact' }) {
   const { reduced } = useSite();
@@ -28,6 +29,12 @@ export default function RoomCta({ variant = 'home' }: { variant?: 'home' | 'cont
   const sm = useRef({ p: 0, mx: 0, my: 0, tmx: 0, tmy: 0, vis: false });
   const [s, setS] = useState({ p: 0, mx: 0, my: 0, vis: false });
   const [pal, setPal] = useState(0);
+
+  const [form, setForm] = useState({ name: '', phone: '', type: 'Apartment', msg: '' });
+  const [err, setErr] = useState<EnquiryErrors>({});
+  const [waUrl, setWaUrl] = useState('');
+  const [sent, setSent] = useState(false);
+
   const narrow = vw < 760;
 
   useFrame(() => {
@@ -49,8 +56,9 @@ export default function RoomCta({ variant = 'home' }: { variant?: 'home' | 'cont
   const p = s.p;
   const stage = Math.min(4, Math.floor(p * 5 + 1e-4));
   const t4 = easeInOut(clamp((p - 0.6) / 0.15));
-  const stW = narrow ? vw : vw * 0.66, stH = narrow ? vh * 0.46 : vh - 150;
-  const sc = Math.max(0.3, Math.min(stW / 860, stH / 660));
+  const stageMaxH = stage === 4 && narrow ? Math.min(vh * 0.21, 175) : Math.min(vh * 0.29, 250);
+  const stW = narrow ? vw - 36 : vw * 0.64, stH = narrow ? stageMaxH : vh - 150;
+  const sc = Math.max(0.26, Math.min(stW / 960, stH / 650));
 
   const jump = (i: number) => {
     const el = root.current;
@@ -59,10 +67,41 @@ export default function RoomCta({ variant = 'home' }: { variant?: 'home' | 'cont
     scrollToY(scrollY + b.top + (b.height - innerHeight) * (i * 0.2 + 0.1));
   };
 
+  const setField = (k: 'name' | 'phone' | 'msg') => (e: React.ChangeEvent<HTMLInputElement>) => {
+    const v = e.target.value;
+    setForm((prev) => ({ ...prev, [k]: v }));
+    setErr((prev) => ({ ...prev, [k]: undefined }));
+    if (sent) setSent(false);
+  };
+
+  const submitWhatsApp = (e: React.FormEvent) => {
+    e.preventDefault();
+    const er = validateEnquiry(
+      { name: form.name, phone: form.phone, type: form.type, msg: form.msg },
+      { requireType: true, requireMsg: true, minMsgLength: 6 },
+    );
+    setErr(er);
+    if (Object.keys(er).length) return;
+
+    const chosenPalette = PALETTES[pal].name;
+    const text = formatWhatsAppEnquiry({
+      name: form.name,
+      phone: form.phone,
+      type: form.type,
+      palette: chosenPalette,
+      msg: form.msg,
+    });
+    const url = buildWhatsAppUrl(text);
+    setWaUrl(url);
+    setSent(true);
+    window.open(url, '_blank', 'noopener,noreferrer');
+  };
+
   return (
     <section ref={root} className={styles.cta} aria-label="Start your project">
       <div
         className={styles.sticky}
+        data-compact={stage === 4 || undefined}
         style={{ backgroundColor: mixHex('#0A0A0B', '#15110C', t4) }}
         onMouseMove={(e) => {
           if (narrow) return;
@@ -71,21 +110,23 @@ export default function RoomCta({ variant = 'home' }: { variant?: 'home' | 'cont
         }}
       >
         <div className={styles.glow} style={{ opacity: t4 }} />
+        <span className={`eyebrow eyebrow-rule ${styles.kicker}`}>Start your project</span>
+
         <div className={styles.stage} aria-hidden>
           {s.vis && <RoomScene p={p} pal={PALETTES[pal]} sc={sc} mx={s.mx} my={s.my} />}
         </div>
-        <span className={`eyebrow eyebrow-rule ${styles.kicker}`}>Start your project</span>
 
         <div className={styles.copy}>
           <div className={styles.stages}>
             {STAGES.map((st, i) => (
               <div key={st.label} className={styles.stageText} data-state={i === stage ? 'on' : i < stage ? 'past' : 'next'} aria-hidden={i !== stage}>
                 <span className="eyebrow">0{i + 1} — {st.label}</span>
-                <h2>{st.title}</h2>
-                <p>{st.sub}</p>
+                <h2>{i === 4 && variant === 'contact' ? 'Quick WhatsApp note.' : st.title}</h2>
+                <p>{i === 4 && variant === 'contact' ? 'Type a short message below to jump straight to WhatsApp, or return to the full form above.' : st.sub}</p>
               </div>
             ))}
           </div>
+
           {stage === 2 && (
             <div className={styles.chips}>
               {PALETTES.map((x, i) => (
@@ -100,15 +141,88 @@ export default function RoomCta({ variant = 'home' }: { variant?: 'home' | 'cont
               ))}
             </div>
           )}
+
           {stage === 4 && (
-            <div className={styles.actions}>
-              {variant === 'contact' ? (
-                <button type="button" className="btn btn-solid" onClick={() => scrollToY(0)}>Back to the form <span>↑</span></button>
-              ) : (
-                <TLink href="/contact" className="btn btn-solid">Book a consultation <span>→</span></TLink>
+            <form className={styles.quickForm} onSubmit={submitWhatsApp} noValidate>
+              <div className={styles.quickRow}>
+                <label className={styles.quickField}>
+                  <input
+                    value={form.name}
+                    onChange={setField('name')}
+                    placeholder="Your name *"
+                    autoComplete="name"
+                    aria-label="Your name"
+                    aria-required="true"
+                    aria-invalid={!!err.name}
+                  />
+                  {err.name && <span className={styles.quickErr} role="alert">{err.name}</span>}
+                </label>
+                <label className={styles.quickField}>
+                  <input
+                    value={form.phone}
+                    onChange={setField('phone')}
+                    placeholder="Mobile (10 digits) *"
+                    inputMode="tel"
+                    autoComplete="tel"
+                    aria-label="Mobile number"
+                    aria-required="true"
+                    aria-invalid={!!err.phone}
+                  />
+                  {err.phone && <span className={styles.quickErr} role="alert">{err.phone}</span>}
+                </label>
+              </div>
+
+              <div className={styles.typePills} role="group" aria-label="Project type">
+                {PROJECT_TYPES_FOR_FORM.map((t) => (
+                  <button
+                    key={t}
+                    type="button"
+                    data-on={form.type === t || undefined}
+                    aria-pressed={form.type === t}
+                    onClick={() => {
+                      setForm((prev) => ({ ...prev, type: t }));
+                      setErr((prev) => ({ ...prev, type: undefined }));
+                    }}
+                  >
+                    {t}
+                  </button>
+                ))}
+              </div>
+              {err.type && <span className={styles.quickErr} role="alert">{err.type}</span>}
+
+              <label className={styles.quickField}>
+                <input
+                  value={form.msg}
+                  onChange={setField('msg')}
+                  placeholder={`Message for WhatsApp (${PALETTES[pal].name}) *`}
+                  aria-label="Message for WhatsApp"
+                  aria-required="true"
+                  aria-invalid={!!err.msg}
+                />
+                {err.msg && <span className={styles.quickErr} role="alert">{err.msg}</span>}
+              </label>
+
+              <div className={styles.actions}>
+                <button type="submit" className="btn btn-solid">
+                  Send via WhatsApp <span>↗</span>
+                </button>
+                {variant === 'contact' ? (
+                  <button type="button" className="btn btn-ghost" onClick={() => scrollToY(0)}>
+                    Full form <span>↑</span>
+                  </button>
+                ) : (
+                  <TLink href={`/contact?palette=${encodeURIComponent(PALETTES[pal].name)}`} className="btn btn-ghost">
+                    Full brief <span>→</span>
+                  </TLink>
+                )}
+              </div>
+
+              {sent && waUrl && (
+                <p className={styles.waReady}>
+                  Message loaded for WhatsApp — <a href={waUrl} target="_blank" rel="noreferrer">open chat now ↗</a>
+                </p>
               )}
-              <a href={SITE.whatsapp} target="_blank" rel="noreferrer" className="btn btn-ghost">WhatsApp ↗</a>
-            </div>
+            </form>
           )}
         </div>
 

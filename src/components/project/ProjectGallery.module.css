@@ -10,10 +10,10 @@
   .photo[data-span] { grid-column: 1 / -1; margin-top: 0; }
 }
 
-.lightbox { position: fixed; inset: 0; z-index: 85; background: rgba(10, 10, 11, 0.97); display: flex; align-items: center; justify-content: center; }
+.lightbox { position: fixed; inset: 0; z-index: 95; background: rgba(10, 10, 11, 0.97); display: flex; align-items: center; justify-content: center; }
 .lbImg { width: 88vw; height: 80vh; background: center / contain no-repeat; }
-.lbPrev, .lbNext { position: absolute; top: 0; bottom: 0; width: 50%; }
+.lbPrev, .lbNext { position: absolute; top: 80px; bottom: 0; width: 50%; }
 .lbPrev { left: 0; }
 .lbNext { right: 0; }
-.lbClose { position: absolute; top: 24px; right: var(--gutter); display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 20px; border: 1px solid var(--line-2); font-size: 11px; font-weight: 500; letter-spacing: 0.32em; text-transform: uppercase; }
+.lbClose { position: absolute; top: 20px; right: var(--gutter); z-index: 2; display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 18px; border: 1px solid var(--line-2); border-radius: 999px; background: rgba(10, 10, 11, 0.7); font-size: 11px; font-weight: 500; letter-spacing: 0.28em; text-transform: uppercase; }
 .lbCount { position: absolute; left: 50%; bottom: 28px; transform: translateX(-50%); font-size: 12px; font-weight: 500; letter-spacing: 0.2em; color: var(--muted); }

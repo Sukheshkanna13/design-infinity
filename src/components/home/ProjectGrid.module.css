@@ -21,7 +21,7 @@
 .tile:hover :is(.tileShade, .tileArrow, .tileText), .tile:focus-visible :is(.tileShade, .tileArrow, .tileText) { opacity: 1; transform: none; }
 .tileCat { font-size: 11px; font-weight: 500; letter-spacing: 0.28em; text-transform: uppercase; color: var(--soft); }
 .tileName { font-size: clamp(20px, 1.8vw, 28px); font-weight: 300; letter-spacing: -0.02em; line-height: 1.15; }
-@media (hover: none) {
+@media (hover: none), (max-width: 759px) {
   .grid[data-mono] .tileImg { filter: none; }
   .tileShade, .tileArrow, .tileText { opacity: 1; transform: none; }
 }
@@ -41,7 +41,10 @@
 .preview { position: fixed; left: 0; top: 0; z-index: 70; width: 320px; height: 240px; overflow: hidden; background: var(--surface); pointer-events: none; opacity: 0; transition: opacity 0.5s var(--ease-out); }
 .preview[data-on] { opacity: 1; }
 @media (max-width: 759px) {
-  .row { grid-template-columns: 36px minmax(0, 1fr) 24px; }
+  .toolbar { gap: 16px; }
+  .filters { gap: 4px 18px; }
+  .filter { padding: 6px 0; font-size: 14px; }
+  .row { grid-template-columns: 36px minmax(0, 1fr) 24px; gap: 12px; }
   .rowCity, .rowType { display: none; }
   .row:hover .rowName { transform: none; }
   .preview { display: none; }

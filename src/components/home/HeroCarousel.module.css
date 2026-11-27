@@ -6,7 +6,7 @@
 .slide[data-on] { z-index: 2; opacity: 1; transition: opacity 1.3s var(--ease-out); }
 .media { position: absolute; inset: 0; transform: scale(1.1); transition: transform 0s 1.3s; }
 .hero[data-in] .slide[data-on] .media { transform: none; transition: transform 5s var(--ease-out); }
-.scrim { position: absolute; inset: 0; z-index: 3; pointer-events: none; background: linear-gradient(180deg, rgba(10, 10, 11, 0.55) 0%, rgba(10, 10, 11, 0) 24%, rgba(10, 10, 11, 0) 46%, rgba(10, 10, 11, 0.82) 100%); }
+.scrim { position: absolute; inset: 0; z-index: 3; pointer-events: none; background: linear-gradient(180deg, rgba(10, 10, 11, 0.58) 0%, rgba(10, 10, 11, 0) 24%, rgba(10, 10, 11, 0.22) 44%, rgba(10, 10, 11, 0.88) 100%); }
 
 .overlay { position: absolute; z-index: 4; left: var(--gutter); right: var(--gutter); bottom: clamp(24px, 4vw, 48px); display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 28px 56px; pointer-events: none; opacity: 0; transform: translate3d(0, 30px, 0); transition: opacity 1.2s var(--ease-out) 0.2s, transform 1.4s var(--ease-out) 0.2s; }
 .hero[data-in] .overlay { opacity: 1; transform: none; }
@@ -36,7 +36,11 @@
 .seg [data-fill] { display: block; height: 2px; background: var(--ink); transform: scaleX(0); transform-origin: 0 50%; }
 
 @media (max-width: 759px) {
-  .overlay { grid-template-columns: minmax(0, 1fr); }
+  .overlay { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .meta { gap: 12px; }
+  .name { font-size: clamp(34px, 8.6vw, 58px); }
+  .view { min-height: 44px; padding: 0 20px; }
+  .arrow { width: 42px; height: 42px; }
   .controls { width: 100%; }
 }
 

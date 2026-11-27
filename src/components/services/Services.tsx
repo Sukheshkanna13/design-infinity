@@ -1,7 +1,7 @@
 'use client';
 import { useRef, useState } from 'react';
 import { useSite } from '@/components/site/SiteProvider';
-import { RoomScene, MONO } from '@/components/cta/roomScene';
+import { InteriorScene } from './interiorScene';
 import { ArchScene } from './archScene';
 import { useFrame, useViewport } from '@/lib/hooks';
 import { clamp, easeInOut } from '@/lib/motion';
@@ -25,10 +25,10 @@ export const SERVICES: Service[] = [
   {
     name: 'Interior design', enquire: 'Enquire about interiors', scope: 'Space planning · Joinery · Materials · Lighting', scale: '1:50', at: [0, 0.2, 0.4, 0.6],
     steps: [
-      { label: 'Plan', title: 'Plan every room.', sub: 'Measured to the millimetre, with furniture placed for the way you live.' },
-      { label: 'Volume', title: 'Proportion before finish.', sub: 'Walls, joinery and furniture take their true size, so scale is settled first.' },
-      { label: 'Material', title: 'Then, material.', sub: 'Timber, linen, stone and metal are chosen together and tested in real light.' },
-      { label: 'Light', title: 'Light finishes it.', sub: 'Daylight by day, layered lamps by night. Every room is lit three ways.' },
+      { label: 'Plan', title: 'Plan for movement.', sub: 'Dining clearances, sightlines and storage walls are mapped before any joinery is fabricated.' },
+      { label: 'Joinery', title: 'Built-in millwork first.', sub: 'Full-height cabinetry, islands and fluted wardrobes are sized cleanly to the structure.' },
+      { label: 'Material', title: 'Touch and permanence.', sub: 'Timber, terrazzo, stone and dark metal are paired to hold up in coastal heat and monsoon air.' },
+      { label: 'Light', title: 'Layered architectural light.', sub: 'Linear pendants, concealed coves and focused task beams shift smoothly from morning to night.' },
     ],
   },
 ];
@@ -68,8 +68,8 @@ export default function Services() {
   const aP = clamp(p / 0.5), iP = clamp((p - 0.5) / 0.5), xf = easeInOut(clamp((p - 0.46) / 0.08));
   const si = p < 0.5 ? 0 : 1, svc = SERVICES[si];
   const st = stepOf(si ? iP : aP, svc.at), g = si * 4 + st;
-  const stW = narrow ? vw : vw * 0.64, stH = narrow ? vh * 0.4 : vh - 160;
-  const sc = Math.max(0.3, Math.min(stW / 860, stH / 660));
+  const stW = narrow ? vw - 36 : vw * 0.64, stH = narrow ? Math.min(vh * 0.3, 275) : vh - 160;
+  const sc = Math.max(0.28, Math.min(stW / 960, stH / 650));
 
   const jump = (i: number, j: number) => {
     const el = root.current;
@@ -94,7 +94,7 @@ export default function Services() {
             {s.vis && xf < 1 && <ArchScene p={aP} sc={sc} mx={s.mx} my={s.my} />}
           </div>
           <div className={styles.layer} style={{ opacity: xf, transform: `scale(${0.92 + 0.08 * xf})` }}>
-            {s.vis && xf > 0 && <RoomScene p={iP} pal={MONO} sc={sc} mx={s.mx} my={s.my} mono />}
+            {s.vis && xf > 0 && <InteriorScene p={iP} sc={sc} mx={s.mx} my={s.my} />}
           </div>
         </div>
 
