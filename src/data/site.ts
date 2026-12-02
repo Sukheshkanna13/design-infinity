@@ -1,6 +1,9 @@
+import { PROJECTS } from './projects';
+import { CLIENTS } from './clients';
+
 export const SITE = {
   name: 'Design Infinity',
-  description: 'Interior studio in Chennai. Homes, villas, restaurants and showrooms, designed and built since 2014.',
+  description: 'Architecture and interior design studio in Chennai. Villas, apartments, restaurants, offices, spas and hospitals, designed and built since 2014.',
   address: '18, 2A, Quanta Trinity, West Road, CIT Nagar West, Chennai 600035',
   phone: '+91 98843 44501',
   phoneHref: 'tel:+919884344501',
@@ -10,24 +13,24 @@ export const SITE = {
   google: 'https://www.google.com/search?q=Design+Infinity+Chennai',
   rating: 4.9,
   reviewCount: 137,
-  // TODO: real founder name + portrait (public/studio/founder.jpg)
-  founder: { name: 'Founder name', role: 'Founder & principal designer', photo: undefined as string | undefined },
+  // Name from the studio's own film credits. TODO: portrait (public/studio/founder.jpg)
+  founder: { name: 'Ar. Sivaraman Arunachalam', role: 'Founder & principal architect', photo: undefined as string | undefined },
   quote: 'Every material, colour and finish is researched together, so the space reflects the people who live in it.',
   stats: [
     { label: 'Years in practice', value: 12 },
-    { label: 'Featured interiors', value: 22 },
+    { label: 'Featured projects', value: PROJECTS.length, note: 'Villas to hospitals' },
     { label: 'Google rating', value: 4.9, decimals: 1, note: '137 reviews' },
-    { label: 'Cities', value: 4, note: 'Chennai, Bangalore, Erode, Yercaud' },
+    { label: 'Brands served', value: CLIENTS.length, note: 'Chennai, Hosur, Pondicherry' },
   ],
 };
 
 /** `image` = project slug whose cover previews in the menu. */
 export const NAV = [
-  { href: '/', label: 'Home', image: 'kkr-farm-master-villa' },
-  { href: '/work', label: 'Work', image: 'pradati-residence' },
-  { href: '/services', label: 'Services', image: 'vibhaa-fashions' },
-  { href: '/journal', label: 'Journal', image: 'kaayal-fashions' },
-  { href: '/contact', label: 'Contact', image: 'dr-sudhirs-residence' },
+  { href: '/', label: 'Home', image: 'abid-junaid-villa' },
+  { href: '/work', label: 'Work', image: 'imagnum-corporate-office' },
+  { href: '/services', label: 'Services', image: 'sathish-villa' },
+  { href: '/journal', label: 'Journal', image: 'the-chocolate-room' },
+  { href: '/contact', label: 'Contact', image: 'nishanth-villa' },
 ];
 
 export const PROJECT_TYPES_FOR_FORM = ['Apartment', 'Independent home', 'Villa', 'Commercial'] as const;

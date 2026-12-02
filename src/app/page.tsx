@@ -1,6 +1,7 @@
 import HeroCarousel from '@/components/home/HeroCarousel';
 import AcrossRooms from '@/components/home/AcrossRooms';
 import Proof from '@/components/home/Proof';
+import ClientMarquee from '@/components/home/ClientMarquee';
 import Services from '@/components/services/Services';
 import ProjectGrid from '@/components/home/ProjectGrid';
 import Reviews from '@/components/home/Reviews';
@@ -14,6 +15,7 @@ export default function HomePage() {
       <HeroCarousel />
       <AcrossRooms />
       <Proof />
+      <ClientMarquee />
       <Services />
       <section className={styles.index} aria-label="More projects">
         <div className={styles.indexInner}>

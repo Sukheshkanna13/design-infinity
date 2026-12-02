@@ -1,0 +1,431 @@
+{
+  "projects": {
+    "11-sun-restaurant-hosur": [
+      "/media/projects/11-sun-restaurant-hosur/01.jpg",
+      "/media/projects/11-sun-restaurant-hosur/02.jpg",
+      "/media/projects/11-sun-restaurant-hosur/20210909-073232.jpg"
+    ],
+    "abid-junaid-villa-ecr-chennai": [
+      "/media/projects/abid-junaid-villa-ecr-chennai/01.jpg",
+      "/media/projects/abid-junaid-villa-ecr-chennai/02.jpg",
+      "/media/projects/abid-junaid-villa-ecr-chennai/03.jpg",
+      "/media/projects/abid-junaid-villa-ecr-chennai/04.jpg",
+      "/media/projects/abid-junaid-villa-ecr-chennai/05.jpg",
+      "/media/projects/abid-junaid-villa-ecr-chennai/06.jpg",
+      "/media/projects/abid-junaid-villa-ecr-chennai/07.jpg",
+      "/media/projects/abid-junaid-villa-ecr-chennai/08.jpg",
+      "/media/projects/abid-junaid-villa-ecr-chennai/09.jpg",
+      "/media/projects/abid-junaid-villa-ecr-chennai/10.jpg",
+      "/media/projects/abid-junaid-villa-ecr-chennai/11.jpg",
+      "/media/projects/abid-junaid-villa-ecr-chennai/12.jpg",
+      "/media/projects/abid-junaid-villa-ecr-chennai/13.jpg",
+      "/media/projects/abid-junaid-villa-ecr-chennai/14.jpg",
+      "/media/projects/abid-junaid-villa-ecr-chennai/15.jpg",
+      "/media/projects/abid-junaid-villa-ecr-chennai/16.jpg",
+      "/media/projects/abid-junaid-villa-ecr-chennai/17.jpg",
+      "/media/projects/abid-junaid-villa-ecr-chennai/18.jpg",
+      "/media/projects/abid-junaid-villa-ecr-chennai/19.jpg",
+      "/media/projects/abid-junaid-villa-ecr-chennai/20.jpg",
+      "/media/projects/abid-junaid-villa-ecr-chennai/21.jpg",
+      "/media/projects/abid-junaid-villa-ecr-chennai/22.jpg",
+      "/media/projects/abid-junaid-villa-ecr-chennai/23.jpg",
+      "/media/projects/abid-junaid-villa-ecr-chennai/24.jpg",
+      "/media/projects/abid-junaid-villa-ecr-chennai/25.jpg",
+      "/media/projects/abid-junaid-villa-ecr-chennai/26.jpg",
+      "/media/projects/abid-junaid-villa-ecr-chennai/27.jpg",
+      "/media/projects/abid-junaid-villa-ecr-chennai/28.jpg",
+      "/media/projects/abid-junaid-villa-ecr-chennai/29.jpg",
+      "/media/projects/abid-junaid-villa-ecr-chennai/30.jpg",
+      "/media/projects/abid-junaid-villa-ecr-chennai/31.jpg",
+      "/media/projects/abid-junaid-villa-ecr-chennai/32.jpg",
+      "/media/projects/abid-junaid-villa-ecr-chennai/33.jpg",
+      "/media/projects/abid-junaid-villa-ecr-chennai/34.jpg",
+      "/media/projects/abid-junaid-villa-ecr-chennai/35.jpg",
+      "/media/projects/abid-junaid-villa-ecr-chennai/36.jpg",
+      "/media/projects/abid-junaid-villa-ecr-chennai/37.jpg",
+      "/media/projects/abid-junaid-villa-ecr-chennai/38.jpg",
+      "/media/projects/abid-junaid-villa-ecr-chennai/39.jpg",
+      "/media/projects/abid-junaid-villa-ecr-chennai/40.jpg",
+      "/media/projects/abid-junaid-villa-ecr-chennai/41.jpg",
+      "/media/projects/abid-junaid-villa-ecr-chennai/42.jpg",
+      "/media/projects/abid-junaid-villa-ecr-chennai/43.jpg",
+      "/media/projects/abid-junaid-villa-ecr-chennai/44.jpg",
+      "/media/projects/abid-junaid-villa-ecr-chennai/45.jpg",
+      "/media/projects/abid-junaid-villa-ecr-chennai/46.jpg",
+      "/media/projects/abid-junaid-villa-ecr-chennai/47.jpg",
+      "/media/projects/abid-junaid-villa-ecr-chennai/48.jpg",
+      "/media/projects/abid-junaid-villa-ecr-chennai/49.jpg",
+      "/media/projects/abid-junaid-villa-ecr-chennai/50.jpg",
+      "/media/projects/abid-junaid-villa-ecr-chennai/51.jpg",
+      "/media/projects/abid-junaid-villa-ecr-chennai/52.jpg",
+      "/media/projects/abid-junaid-villa-ecr-chennai/53.jpg",
+      "/media/projects/abid-junaid-villa-ecr-chennai/54.jpg",
+      "/media/projects/abid-junaid-villa-ecr-chennai/55.jpg",
+      "/media/projects/abid-junaid-villa-ecr-chennai/56.jpg",
+      "/media/projects/abid-junaid-villa-ecr-chennai/57.jpg",
+      "/media/projects/abid-junaid-villa-ecr-chennai/58.jpg",
+      "/media/projects/abid-junaid-villa-ecr-chennai/59.jpg",
+      "/media/projects/abid-junaid-villa-ecr-chennai/60.jpg",
+      "/media/projects/abid-junaid-villa-ecr-chennai/61.jpg",
+      "/media/projects/abid-junaid-villa-ecr-chennai/62.jpg",
+      "/media/projects/abid-junaid-villa-ecr-chennai/63.jpg",
+      "/media/projects/abid-junaid-villa-ecr-chennai/64.jpg",
+      "/media/projects/abid-junaid-villa-ecr-chennai/65.jpg",
+      "/media/projects/abid-junaid-villa-ecr-chennai/66.jpg",
+      "/media/projects/abid-junaid-villa-ecr-chennai/67.jpg",
+      "/media/projects/abid-junaid-villa-ecr-chennai/68.jpg",
+      "/media/projects/abid-junaid-villa-ecr-chennai/69.jpg",
+      "/media/projects/abid-junaid-villa-ecr-chennai/70.jpg",
+      "/media/projects/abid-junaid-villa-ecr-chennai/71.jpg"
+    ],
+    "alex-villa-hathinapuram-chennai": [
+      "/media/projects/alex-villa-hathinapuram-chennai/7.jpg",
+      "/media/projects/alex-villa-hathinapuram-chennai/7a.jpg",
+      "/media/projects/alex-villa-hathinapuram-chennai/a.jpg",
+      "/media/projects/alex-villa-hathinapuram-chennai/b.jpg",
+      "/media/projects/alex-villa-hathinapuram-chennai/c.jpg",
+      "/media/projects/alex-villa-hathinapuram-chennai/d.jpg",
+      "/media/projects/alex-villa-hathinapuram-chennai/e.jpg",
+      "/media/projects/alex-villa-hathinapuram-chennai/f.jpg",
+      "/media/projects/alex-villa-hathinapuram-chennai/g.jpg",
+      "/media/projects/alex-villa-hathinapuram-chennai/h.jpg"
+    ],
+    "cinema-food-xperience-besant-nagar-chennai": [
+      "/media/projects/cinema-food-xperience-besant-nagar-chennai/01-cfx.jpg",
+      "/media/projects/cinema-food-xperience-besant-nagar-chennai/02-cfx.jpg",
+      "/media/projects/cinema-food-xperience-besant-nagar-chennai/05-cfx.jpg",
+      "/media/projects/cinema-food-xperience-besant-nagar-chennai/06-cfx.jpg",
+      "/media/projects/cinema-food-xperience-besant-nagar-chennai/07cfx.jpg",
+      "/media/projects/cinema-food-xperience-besant-nagar-chennai/09-cfx.jpg"
+    ],
+    "dinesh-residence-t-nagar-chennai": [
+      "/media/projects/dinesh-residence-t-nagar-chennai/022a5072.jpg",
+      "/media/projects/dinesh-residence-t-nagar-chennai/022a5077.jpg",
+      "/media/projects/dinesh-residence-t-nagar-chennai/022a5097.jpg",
+      "/media/projects/dinesh-residence-t-nagar-chennai/022a5112.jpg",
+      "/media/projects/dinesh-residence-t-nagar-chennai/022a5116.jpg"
+    ],
+    "imagnum-corporate-interior-chennai": [
+      "/media/projects/imagnum-corporate-interior-chennai/view-1.jpg",
+      "/media/projects/imagnum-corporate-interior-chennai/view-2.jpg",
+      "/media/projects/imagnum-corporate-interior-chennai/view-3.jpg",
+      "/media/projects/imagnum-corporate-interior-chennai/view-4.jpg",
+      "/media/projects/imagnum-corporate-interior-chennai/view-5.jpg",
+      "/media/projects/imagnum-corporate-interior-chennai/view-6.jpg",
+      "/media/projects/imagnum-corporate-interior-chennai/view-7.jpg",
+      "/media/projects/imagnum-corporate-interior-chennai/view-8.jpg",
+      "/media/projects/imagnum-corporate-interior-chennai/view-10.jpg",
+      "/media/projects/imagnum-corporate-interior-chennai/view-11.jpg",
+      "/media/projects/imagnum-corporate-interior-chennai/view-13.jpg"
+    ],
+    "madurai-kannappar-mess-chennai": [
+      "/media/projects/madurai-kannappar-mess-chennai/view-1.jpg",
+      "/media/projects/madurai-kannappar-mess-chennai/view-2.jpg",
+      "/media/projects/madurai-kannappar-mess-chennai/view-3.jpg",
+      "/media/projects/madurai-kannappar-mess-chennai/view-4.jpg",
+      "/media/projects/madurai-kannappar-mess-chennai/view-5.jpg",
+      "/media/projects/madurai-kannappar-mess-chennai/view-6.jpg",
+      "/media/projects/madurai-kannappar-mess-chennai/view-7.jpg",
+      "/media/projects/madurai-kannappar-mess-chennai/view-8.jpg",
+      "/media/projects/madurai-kannappar-mess-chennai/view-10.jpg"
+    ],
+    "mars-classic-pallavaram-chennai": [
+      "/media/projects/mars-classic-pallavaram-chennai/01.jpg",
+      "/media/projects/mars-classic-pallavaram-chennai/02.jpg",
+      "/media/projects/mars-classic-pallavaram-chennai/03.jpg",
+      "/media/projects/mars-classic-pallavaram-chennai/04.jpg",
+      "/media/projects/mars-classic-pallavaram-chennai/05.jpg",
+      "/media/projects/mars-classic-pallavaram-chennai/06.jpg",
+      "/media/projects/mars-classic-pallavaram-chennai/07.jpg",
+      "/media/projects/mars-classic-pallavaram-chennai/08.jpg",
+      "/media/projects/mars-classic-pallavaram-chennai/09.jpg",
+      "/media/projects/mars-classic-pallavaram-chennai/10.jpg",
+      "/media/projects/mars-classic-pallavaram-chennai/11.jpg"
+    ],
+    "nail-culturee-spa-chamiers-road-chennai": [
+      "/media/projects/nail-culturee-spa-chamiers-road-chennai/01-entrance.jpg",
+      "/media/projects/nail-culturee-spa-chamiers-road-chennai/02-reception.jpg",
+      "/media/projects/nail-culturee-spa-chamiers-road-chennai/03-nail-art.jpg",
+      "/media/projects/nail-culturee-spa-chamiers-road-chennai/04-nail-art.jpg",
+      "/media/projects/nail-culturee-spa-chamiers-road-chennai/05-vip-rom.jpg",
+      "/media/projects/nail-culturee-spa-chamiers-road-chennai/06-waxing-room.jpg",
+      "/media/projects/nail-culturee-spa-chamiers-road-chennai/07-pedicure.jpg"
+    ],
+    "nail-culturee-spa-t-nagar-chennai-phase-01": [
+      "/media/projects/nail-culturee-spa-t-nagar-chennai-phase-01/nail-culturee-spa-design-infinity-03.jpg",
+      "/media/projects/nail-culturee-spa-t-nagar-chennai-phase-01/nail-culturee-spa-design-infinity-04.jpg",
+      "/media/projects/nail-culturee-spa-t-nagar-chennai-phase-01/nail-culturee-spa-design-infinity-05.jpg",
+      "/media/projects/nail-culturee-spa-t-nagar-chennai-phase-01/nail-culturee-spa-design-infinity-06.jpg",
+      "/media/projects/nail-culturee-spa-t-nagar-chennai-phase-01/nail-culturee-spa-design-infinity-07.jpg",
+      "/media/projects/nail-culturee-spa-t-nagar-chennai-phase-01/nail-culturee-spa-design-infinity-08.jpg",
+      "/media/projects/nail-culturee-spa-t-nagar-chennai-phase-01/nail-culturee-spa-design-infinity-09.jpg",
+      "/media/projects/nail-culturee-spa-t-nagar-chennai-phase-01/nail-culturee-spa-design-infinity-10.jpg"
+    ],
+    "nail-culturee-spa-t-nagar-chennai-phase-02": [
+      "/media/projects/nail-culturee-spa-t-nagar-chennai-phase-02/01-reception.jpg",
+      "/media/projects/nail-culturee-spa-t-nagar-chennai-phase-02/02-nail-table.jpg",
+      "/media/projects/nail-culturee-spa-t-nagar-chennai-phase-02/03-pedicure.jpg"
+    ],
+    "nishanth-villa-ecr-chennai": [
+      "/media/projects/nishanth-villa-ecr-chennai/img-0282.jpg",
+      "/media/projects/nishanth-villa-ecr-chennai/img-0285.jpg",
+      "/media/projects/nishanth-villa-ecr-chennai/img-0289.jpg",
+      "/media/projects/nishanth-villa-ecr-chennai/img-0293.jpg",
+      "/media/projects/nishanth-villa-ecr-chennai/img-0295.jpg",
+      "/media/projects/nishanth-villa-ecr-chennai/img-0305.jpg",
+      "/media/projects/nishanth-villa-ecr-chennai/img-0306.jpg",
+      "/media/projects/nishanth-villa-ecr-chennai/img-0308.jpg",
+      "/media/projects/nishanth-villa-ecr-chennai/img-0312.jpg",
+      "/media/projects/nishanth-villa-ecr-chennai/img-0315.jpg",
+      "/media/projects/nishanth-villa-ecr-chennai/img-0316.jpg",
+      "/media/projects/nishanth-villa-ecr-chennai/img-0317.jpg",
+      "/media/projects/nishanth-villa-ecr-chennai/img-0322.jpg",
+      "/media/projects/nishanth-villa-ecr-chennai/img-0338.jpg",
+      "/media/projects/nishanth-villa-ecr-chennai/img-0349.jpg",
+      "/media/projects/nishanth-villa-ecr-chennai/img-0353.jpg",
+      "/media/projects/nishanth-villa-ecr-chennai/img-0391.jpg",
+      "/media/projects/nishanth-villa-ecr-chennai/img-0393.jpg",
+      "/media/projects/nishanth-villa-ecr-chennai/img-0404.jpg",
+      "/media/projects/nishanth-villa-ecr-chennai/img-0434.jpg",
+      "/media/projects/nishanth-villa-ecr-chennai/img-0435.jpg",
+      "/media/projects/nishanth-villa-ecr-chennai/swiming-pool.jpg"
+    ],
+    "olam-corporation-limited-chennai": [
+      "/media/projects/olam-corporation-limited-chennai/olam-corporate-interior-design-presentation-21.jpg",
+      "/media/projects/olam-corporation-limited-chennai/olam-corporate-interior-design-presentation-23.jpg",
+      "/media/projects/olam-corporation-limited-chennai/olam-corporate-interior-design-presentation-27.jpg",
+      "/media/projects/olam-corporation-limited-chennai/olam-corporate-interior-design-presentation-29.jpg"
+    ],
+    "pasta-bar-veneto-vr-mall-chennai": [
+      "/media/projects/pasta-bar-veneto-vr-mall-chennai/01-pbv-front-view.jpg",
+      "/media/projects/pasta-bar-veneto-vr-mall-chennai/02-pbv-left-side-view.jpg",
+      "/media/projects/pasta-bar-veneto-vr-mall-chennai/03-pbv-right-side-view.jpg"
+    ],
+    "pep-and-lip-hosur": [
+      "/media/projects/pep-and-lip-hosur/view-1.jpg",
+      "/media/projects/pep-and-lip-hosur/view-3.jpg",
+      "/media/projects/pep-and-lip-hosur/view-4.jpg",
+      "/media/projects/pep-and-lip-hosur/view-5.jpg",
+      "/media/projects/pep-and-lip-hosur/view-6.jpg",
+      "/media/projects/pep-and-lip-hosur/view-7.jpg",
+      "/media/projects/pep-and-lip-hosur/view-8.jpg",
+      "/media/projects/pep-and-lip-hosur/view-9.jpg",
+      "/media/projects/pep-and-lip-hosur/view-11.jpg"
+    ],
+    "re-looking-spa-porur-chennai": [
+      "/media/projects/re-looking-spa-porur-chennai/re-looking-spa-design-infinity-02.jpg",
+      "/media/projects/re-looking-spa-porur-chennai/re-looking-spa-design-infinity-05.jpg",
+      "/media/projects/re-looking-spa-porur-chennai/re-looking-spa-design-infinity-08.jpg",
+      "/media/projects/re-looking-spa-porur-chennai/re-looking-spa-design-infinity-09.jpg",
+      "/media/projects/re-looking-spa-porur-chennai/re-looking-spa-design-infinity-10.jpg",
+      "/media/projects/re-looking-spa-porur-chennai/re-looking-spa-design-infinity-11.jpg",
+      "/media/projects/re-looking-spa-porur-chennai/re-looking-spa-design-infinity-12.jpg",
+      "/media/projects/re-looking-spa-porur-chennai/re-looking-spa-design-infinity-13.jpg"
+    ],
+    "sathish-villa-mogappair-chennai": [
+      "/media/projects/sathish-villa-mogappair-chennai/design-infinity-villa-01.jpg",
+      "/media/projects/sathish-villa-mogappair-chennai/design-infinity-villa-02.jpg",
+      "/media/projects/sathish-villa-mogappair-chennai/design-infinity-villa-03.jpg",
+      "/media/projects/sathish-villa-mogappair-chennai/design-infinity-villa-04.jpg",
+      "/media/projects/sathish-villa-mogappair-chennai/design-infinity-villa-05.jpg",
+      "/media/projects/sathish-villa-mogappair-chennai/design-infinity-villa-06.jpg",
+      "/media/projects/sathish-villa-mogappair-chennai/design-infinity-villa-07.jpg",
+      "/media/projects/sathish-villa-mogappair-chennai/design-infinity-villa-08.jpg",
+      "/media/projects/sathish-villa-mogappair-chennai/design-infinity-villa-09.jpg",
+      "/media/projects/sathish-villa-mogappair-chennai/design-infinity-villa-10.jpg",
+      "/media/projects/sathish-villa-mogappair-chennai/design-infinity-villa-11.jpg",
+      "/media/projects/sathish-villa-mogappair-chennai/design-infinity-villa-12.jpg",
+      "/media/projects/sathish-villa-mogappair-chennai/design-infinity-villa-13.jpg",
+      "/media/projects/sathish-villa-mogappair-chennai/design-infinity-villa-14.jpg",
+      "/media/projects/sathish-villa-mogappair-chennai/design-infinity-villa-15.jpg",
+      "/media/projects/sathish-villa-mogappair-chennai/design-infinity-villa-16.jpg",
+      "/media/projects/sathish-villa-mogappair-chennai/design-infinity-villa-17.jpg",
+      "/media/projects/sathish-villa-mogappair-chennai/design-infinity-villa-18.jpg",
+      "/media/projects/sathish-villa-mogappair-chennai/design-infinity-villa-19.jpg",
+      "/media/projects/sathish-villa-mogappair-chennai/design-infinity-villa-20.jpg",
+      "/media/projects/sathish-villa-mogappair-chennai/design-infinity-villa-21.jpg",
+      "/media/projects/sathish-villa-mogappair-chennai/design-infinity-villa-22.jpg",
+      "/media/projects/sathish-villa-mogappair-chennai/design-infinity-villa-23.jpg",
+      "/media/projects/sathish-villa-mogappair-chennai/design-infinity-villa-24.jpg",
+      "/media/projects/sathish-villa-mogappair-chennai/design-infinity-villa-25.jpg",
+      "/media/projects/sathish-villa-mogappair-chennai/design-infinity-villa-26.jpg",
+      "/media/projects/sathish-villa-mogappair-chennai/design-infinity-villa-27.jpg",
+      "/media/projects/sathish-villa-mogappair-chennai/design-infinity-villa-28.jpg",
+      "/media/projects/sathish-villa-mogappair-chennai/design-infinity-villa-29.jpg",
+      "/media/projects/sathish-villa-mogappair-chennai/dsc-1303.jpg",
+      "/media/projects/sathish-villa-mogappair-chennai/dsc-1310.jpg",
+      "/media/projects/sathish-villa-mogappair-chennai/dsc-1314.jpg",
+      "/media/projects/sathish-villa-mogappair-chennai/dsc-1315.jpg",
+      "/media/projects/sathish-villa-mogappair-chennai/dsc-1318.jpg"
+    ],
+    "sports-club-kolathur-chennai": [
+      "/media/projects/sports-club-kolathur-chennai/page-6.jpg",
+      "/media/projects/sports-club-kolathur-chennai/page-7.jpg",
+      "/media/projects/sports-club-kolathur-chennai/page-8.jpg"
+    ],
+    "st-james-court-pondicherry": [
+      "/media/projects/st-james-court-pondicherry/bar-view-1.jpg",
+      "/media/projects/st-james-court-pondicherry/bar-view-2.jpg",
+      "/media/projects/st-james-court-pondicherry/bar-view-4.jpg",
+      "/media/projects/st-james-court-pondicherry/bar-view-5.jpg",
+      "/media/projects/st-james-court-pondicherry/bar-view-7.jpg",
+      "/media/projects/st-james-court-pondicherry/option-1-bedroom-view-1.jpg",
+      "/media/projects/st-james-court-pondicherry/option-1-bedroom-view-4.jpg",
+      "/media/projects/st-james-court-pondicherry/option-2-bedroom-view-1.jpg",
+      "/media/projects/st-james-court-pondicherry/option-2-bedroom-view-3.jpg",
+      "/media/projects/st-james-court-pondicherry/option-2-bedroom-view-4.jpg"
+    ],
+    "sudha-hospital-kilpauk-chennai": [
+      "/media/projects/sudha-hospital-kilpauk-chennai/1.jpg",
+      "/media/projects/sudha-hospital-kilpauk-chennai/2.jpg",
+      "/media/projects/sudha-hospital-kilpauk-chennai/3.jpg",
+      "/media/projects/sudha-hospital-kilpauk-chennai/4.jpg",
+      "/media/projects/sudha-hospital-kilpauk-chennai/06.jpg",
+      "/media/projects/sudha-hospital-kilpauk-chennai/06a.jpg",
+      "/media/projects/sudha-hospital-kilpauk-chennai/07.jpg",
+      "/media/projects/sudha-hospital-kilpauk-chennai/img-20190216-200828.jpg",
+      "/media/projects/sudha-hospital-kilpauk-chennai/img-20190217-121302.jpg",
+      "/media/projects/sudha-hospital-kilpauk-chennai/img-20190217-121702.jpg"
+    ],
+    "the-chocolate-room-phoenix-mall-chennai": [
+      "/media/projects/the-chocolate-room-phoenix-mall-chennai/1.jpg",
+      "/media/projects/the-chocolate-room-phoenix-mall-chennai/2.jpg",
+      "/media/projects/the-chocolate-room-phoenix-mall-chennai/3.jpg",
+      "/media/projects/the-chocolate-room-phoenix-mall-chennai/4.jpg",
+      "/media/projects/the-chocolate-room-phoenix-mall-chennai/5.jpg",
+      "/media/projects/the-chocolate-room-phoenix-mall-chennai/6.jpg",
+      "/media/projects/the-chocolate-room-phoenix-mall-chennai/7.jpg",
+      "/media/projects/the-chocolate-room-phoenix-mall-chennai/8.jpg",
+      "/media/projects/the-chocolate-room-phoenix-mall-chennai/9.jpg"
+    ]
+  },
+  "clients": [
+    {
+      "file": "925754619s.jpg",
+      "src": "/media/clients/925754619s.jpg"
+    },
+    {
+      "file": "BBQ.jpg",
+      "src": "/media/clients/bbq.jpg"
+    },
+    {
+      "file": "BSCPL.jpg",
+      "src": "/media/clients/bscpl.jpg"
+    },
+    {
+      "file": "CFX.jpg",
+      "src": "/media/clients/cfx.jpg"
+    },
+    {
+      "file": "DOSA VILLAGE.png",
+      "src": "/media/clients/dosa-village.jpg"
+    },
+    {
+      "file": "EVP.jpg",
+      "src": "/media/clients/evp.jpg"
+    },
+    {
+      "file": "FE.png",
+      "src": "/media/clients/fe.jpg"
+    },
+    {
+      "file": "FULLERTON.jpg",
+      "src": "/media/clients/fullerton.jpg"
+    },
+    {
+      "file": "Global Gold Foundation.jpg",
+      "src": "/media/clients/global-gold-foundation.jpg"
+    },
+    {
+      "file": "GPI.png",
+      "src": "/media/clients/gpi.jpg"
+    },
+    {
+      "file": "HARINI BHAVAN.jpg",
+      "src": "/media/clients/harini-bhavan.jpg"
+    },
+    {
+      "file": "images.jpg",
+      "src": "/media/clients/images.jpg"
+    },
+    {
+      "file": "iMagnum.png",
+      "src": "/media/clients/imagnum.jpg"
+    },
+    {
+      "file": "KUMARAKOM.jpg",
+      "src": "/media/clients/kumarakom.jpg"
+    },
+    {
+      "file": "MARS CLASSIC.jpg",
+      "src": "/media/clients/mars-classic.jpg"
+    },
+    {
+      "file": "NAIL C.jpg",
+      "src": "/media/clients/nail-c.jpg"
+    },
+    {
+      "file": "OLAM.jpg",
+      "src": "/media/clients/olam.jpg"
+    },
+    {
+      "file": "ORCHID.jpg",
+      "src": "/media/clients/orchid.jpg"
+    },
+    {
+      "file": "PARAMBARIAM.png",
+      "src": "/media/clients/parambariam.jpg"
+    },
+    {
+      "file": "PEP & LIP.jpg",
+      "src": "/media/clients/pep-and-lip.jpg"
+    },
+    {
+      "file": "ST JAMES COURT.jpeg",
+      "src": "/media/clients/st-james-court.jpg"
+    },
+    {
+      "file": "SUDHA HOSPITAL.png",
+      "src": "/media/clients/sudha-hospital.jpg"
+    },
+    {
+      "file": "THE CHOCOLATE ROOM.jpg",
+      "src": "/media/clients/the-chocolate-room.jpg"
+    },
+    {
+      "file": "unnamed.png",
+      "src": "/media/clients/unnamed.jpg"
+    },
+    {
+      "file": "WESTMINSTER.png",
+      "src": "/media/clients/westminster.jpg"
+    }
+  ],
+  "hero": {
+    "abid-villa": {
+      "video": "/media/hero/abid-villa.mp4",
+      "poster": "/media/hero/abid-villa.jpg",
+      "seconds": 14
+    },
+    "imagnum": {
+      "video": "/media/hero/imagnum.mp4",
+      "poster": "/media/hero/imagnum.jpg",
+      "seconds": 14
+    },
+    "pep-and-lip": {
+      "video": "/media/hero/pep-and-lip.mp4",
+      "poster": "/media/hero/pep-and-lip.jpg",
+      "seconds": 14
+    },
+    "madurai-kannappar": {
+      "video": "/media/hero/madurai-kannappar.mp4",
+      "poster": "/media/hero/madurai-kannappar.jpg",
+      "seconds": 14
+    },
+    "dinesh-residence": {
+      "video": "/media/hero/dinesh-residence.mp4",
+      "poster": "/media/hero/dinesh-residence.jpg",
+      "seconds": 14
+    }
+  }
+}

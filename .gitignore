@@ -28,3 +28,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# raw studio assets (~1 GB) — run `node scripts/build-media.mjs` to regenerate public/media
+/src/images/

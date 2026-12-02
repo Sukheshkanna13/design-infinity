@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;
   const p = getProject(slug);
   if (!p) return {};
-  return { title: p.name, description: `${p.type} interiors in ${p.city} by Design Infinity.`, openGraph: p.cover ? { images: [p.cover] } : undefined };
+  return { title: p.name, description: `${p.brief} ${p.type} project in ${p.city} by Design Infinity.`, openGraph: p.cover ? { images: [p.cover] } : undefined };
 }
 
 export default async function ProjectPage({ params }: Params) {
@@ -26,7 +26,7 @@ export default async function ProjectPage({ params }: Params) {
   if (!p) notFound();
   const d = projectDetails(p);
   const next = PROJECTS[(PROJECTS.indexOf(p) + 1) % PROJECTS.length];
-  const facts = [['Location', p.city], ['Typology', p.type], ['Scope', d.scope], ['Sector', p.sector]];
+  const facts = [['Location', p.city], ['Typology', p.type], ['Scope', p.size ?? d.scope], ['Status', p.stage === 'Completed' ? 'Completed' : 'Design & visualisation']];
 
   return (
     <>
@@ -56,15 +56,18 @@ export default async function ProjectPage({ params }: Params) {
             <div className={styles.briefText}>
               <p className={styles.briefLead}>{d.brief}</p>
               <p className={styles.briefBody}>{d.approach}</p>
+              <ul className={styles.highlights}>
+                {p.highlights.map((h) => <li key={h}>{h}</li>)}
+              </ul>
             </div>
           </Reveal>
 
           <ProjectGallery project={p} />
 
           <Reveal className={styles.quote}>
-            <span className="eyebrow">05 — Client words</span>
-            <blockquote>“{d.quote}”</blockquote>
-            <span className="eyebrow">{d.client} — {p.city}</span>
+            <span className="eyebrow">Studio note</span>
+            <blockquote>{d.note}</blockquote>
+            <span className="eyebrow">Design Infinity — {p.city}</span>
             <TLink href={`/contact?ref=${p.slug}`} className="btn btn-solid">Start a project like this <span>→</span></TLink>
           </Reveal>
         </div>

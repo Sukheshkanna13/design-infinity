@@ -4,7 +4,7 @@ import ProjectGrid from '@/components/home/ProjectGrid';
 import { PROJECTS } from '@/data/projects';
 import styles from './work.module.css';
 
-export const metadata: Metadata = { title: 'Work', description: 'Homes, villas, restaurants and showrooms by Design Infinity, Chennai.' };
+export const metadata: Metadata = { title: 'Work', description: 'Villas, apartments, restaurants, offices, spas and hospitals by Design Infinity, Chennai.' };
 
 export default function WorkPage() {
   return (
