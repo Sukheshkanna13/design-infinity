@@ -1,6 +1,7 @@
 .svc { position: relative; height: 680vh; }
 .sticky { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: var(--bg); }
 .stage { position: absolute; left: 36%; right: 0; top: 70px; height: calc(100vh - 160px); pointer-events: none; }
+.warmGlow { position: absolute; inset: -10%; pointer-events: none; background: radial-gradient(ellipse 52% 52% at 50% 48%, rgba(255, 206, 134, 0.16), rgba(255, 206, 134, 0) 70%); transition: opacity 0.5s var(--ease-out); }
 .layer { position: absolute; inset: 0; }
 .kicker { position: absolute; left: var(--gutter); top: 108px; }
 

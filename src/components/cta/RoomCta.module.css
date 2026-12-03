@@ -19,7 +19,10 @@
 .swatches span { width: 22px; height: 22px; border-radius: 50%; }
 .swatches span + span { margin-left: -6px; box-shadow: 0 0 0 1.5px var(--bg); }
 
-.quickForm { display: flex; flex-direction: column; gap: 12px; }
+.quickForm { display: flex; flex-direction: column; gap: 11px; }
+.intentSwitch { display: inline-flex; align-self: flex-start; gap: 4px; padding: 3px; border-radius: 999px; border: 1px solid var(--line); background: rgba(10, 10, 11, 0.45); }
+.intentSwitch button { min-height: 28px; padding: 0 12px; border-radius: 999px; font-size: 10.5px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); transition: background-color 0.3s, color 0.3s; }
+.intentSwitch button[data-on] { background: var(--ink); color: var(--bg); }
 .quickRow { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 .quickField { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
 .quickField input { width: 100%; background: transparent; border: 0; border-bottom: 1px solid var(--line-2); border-radius: 0; padding: 8px 0; font-size: 15px; font-weight: 300; outline: none; transition: border-color 0.3s; }
@@ -48,24 +51,25 @@
 
 @media (max-width: 759px) {
   .cta { height: 420vh; }
-  .sticky { display: flex; flex-direction: column; justify-content: space-between; padding: 78px var(--gutter) 16px; gap: 8px; }
-  .kicker { position: static; flex: none; margin-bottom: 6px; }
-  .stage { position: relative; left: auto; right: auto; top: auto; width: 100%; height: clamp(170px, 27vh, 235px); margin-top: 8px; flex: none; }
-  .sticky[data-compact] .stage { height: clamp(125px, 19vh, 165px); margin-top: 18px; }
-  .copy { position: relative; left: auto; bottom: auto; width: 100%; flex: 1; min-height: 0; justify-content: flex-end; gap: 10px; }
-  .stageText { gap: 8px; }
-  .stageText h2 { font-size: clamp(24px, 6.8vw, 36px); line-height: 1.06; }
+  .sticky { display: flex; flex-direction: column; justify-content: space-between; padding: 74px var(--gutter) 16px; gap: 8px; }
+  .kicker { position: static; flex: none; margin-bottom: 4px; }
+  .stage { position: relative; left: auto; right: auto; top: auto; width: 100%; height: clamp(165px, 26vh, 230px); margin-top: 8px; flex: none; }
+  .sticky[data-compact] .stage { height: clamp(110px, 17vh, 155px); margin-top: 14px; }
+  .copy { position: relative; left: auto; bottom: auto; width: 100%; flex: 1; min-height: 0; justify-content: flex-end; gap: 8px; }
+  .stageText { gap: 6px; }
+  .stageText h2 { font-size: clamp(22px, 6.4vw, 34px); line-height: 1.06; }
   .stageText p { font-size: 13px; line-height: 1.48; }
   .sticky[data-compact] .stageText p { display: none; }
   .chips { gap: 6px; }
   .chip { min-height: 36px; padding: 4px 12px 4px 4px; font-size: 11.5px; }
   .swatches span { width: 18px; height: 18px; }
-  .quickForm { gap: 8px; }
+  .quickForm { gap: 7px; }
+  .intentSwitch button { min-height: 26px; padding: 0 10px; font-size: 10px; }
   .quickRow { gap: 10px; }
-  .quickField input { font-size: 16px; padding: 6px 0; }
-  .typePills button { min-height: 30px; padding: 0 10px; font-size: 11px; }
-  .actions { gap: 8px 10px; }
-  .actions :global(.btn) { min-height: 44px; padding: 0 18px; font-size: 10.5px; letter-spacing: 0.18em; }
+  .quickField input { font-size: 16px; padding: 5px 0; }
+  .typePills button { min-height: 28px; padding: 0 10px; font-size: 10.5px; }
+  .actions { gap: 8px 10px; padding-top: 2px; }
+  .actions :global(.btn) { min-height: 42px; padding: 0 16px; font-size: 10.5px; letter-spacing: 0.16em; }
   .rail { position: static; left: auto; right: auto; bottom: auto; flex: none; gap: 6px; padding-top: 4px; }
   .rail button { gap: 6px; padding-top: 6px; }
   .railLabel { font-size: 9px; letter-spacing: 0.1em; }

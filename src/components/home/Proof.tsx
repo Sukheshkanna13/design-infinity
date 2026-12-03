@@ -18,7 +18,9 @@ export default function Proof() {
             {SITE.stats.map((s) => (
               <div key={s.label} className={styles.stat}>
                 <span className="eyebrow">{s.label}</span>
-                <span className={styles.value}><CountUp to={s.value} decimals={s.decimals ?? 0} delay={150} /></span>
+                <span className={styles.value}>
+                  <CountUp to={s.value} decimals={s.decimals ?? 0} suffix={s.suffix ?? ''} delay={150} />
+                </span>
                 {s.note && <span className={styles.note}>{s.note}</span>}
               </div>
             ))}
@@ -26,6 +28,7 @@ export default function Proof() {
           <Reveal delay={250} className={styles.founder}>
             <span className="eyebrow">{SITE.founder.role}</span>
             <span className={styles.founderName}>{SITE.founder.name}</span>
+            <p className={styles.founderBio}>{SITE.founder.bio}</p>
           </Reveal>
         </div>
         <Reveal delay={200} className={styles.portraitWrap}>

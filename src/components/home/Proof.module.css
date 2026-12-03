@@ -7,8 +7,9 @@
 .stat { display: flex; flex-direction: column; gap: 14px; padding: 26px 0 34px; border-top: 1px solid var(--line); }
 .value { font-size: clamp(38px, 5.4vw, 84px); font-weight: 300; letter-spacing: -0.04em; line-height: 1; font-variant-numeric: tabular-nums; }
 .note { font-size: 13px; color: var(--muted); }
-.founder { display: flex; flex-direction: column; gap: 16px; padding-top: 36px; border-top: 1px solid var(--line); }
-.founderName { font-size: clamp(30px, 3.2vw, 48px); font-weight: 300; letter-spacing: -0.03em; line-height: 1.1; }
+.founder { display: flex; flex-direction: column; gap: 14px; padding-top: 36px; border-top: 1px solid var(--line); }
+.founderName { font-size: clamp(28px, 3vw, 44px); font-weight: 300; letter-spacing: -0.03em; line-height: 1.1; }
+.founderBio { max-width: 580px; font-size: 14.5px; line-height: 1.78; color: var(--muted); text-wrap: pretty; }
 .portraitWrap { position: relative; padding: clamp(18px, 2vw, 30px); }
 .portrait { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: var(--surface); }
 .portrait img { object-position: 50% 25%; }

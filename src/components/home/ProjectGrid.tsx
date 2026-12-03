@@ -4,7 +4,7 @@ import TLink from '@/components/site/TLink';
 import Reveal from '@/components/ui/Reveal';
 import Media from '@/components/ui/Media';
 import { useSite } from '@/components/site/SiteProvider';
-import { FILTERS, PROJECTS, projectNumber, type Filter, type Project } from '@/data/projects';
+import { FILTERS, PROJECTS, type Filter, type Project } from '@/data/projects';
 import { useFrame } from '@/lib/hooks';
 import styles from './ProjectGrid.module.css';
 
@@ -37,7 +37,7 @@ export default function ProjectGrid({ variant = 'home', limit, mono = true }: Pr
       {variant === 'home' ? (
         <>
           <Reveal className={styles.headRow}>
-            <span className="eyebrow">Index — {PROJECTS.length} projects</span>
+            <span className="eyebrow">Index — Selected projects</span>
             <span className={styles.rule} />
             <TLink href="/work" className="text-link">View all ↗</TLink>
           </Reveal>
@@ -68,7 +68,7 @@ export default function ProjectGrid({ variant = 'home', limit, mono = true }: Pr
 
       {variant === 'home' && (
         <Reveal className={styles.more}>
-          <TLink href="/work" className="btn btn-ghost">Explore all {PROJECTS.length} projects <span>→</span></TLink>
+          <TLink href="/work" className="btn btn-ghost">Explore all projects <span>→</span></TLink>
         </Reveal>
       )}
     </div>
@@ -108,7 +108,7 @@ function IndexList({ list }: { list: Project[] }) {
     <div className={styles.rows} onMouseMove={(e) => { pos.current.tx = e.clientX; pos.current.ty = e.clientY; }} onMouseLeave={() => setHov(null)}>
       {list.map((p) => (
         <TLink key={p.slug} href={`/work/${p.slug}`} className={styles.row} data-cursor="view" onMouseEnter={() => setHov(p)}>
-          <span className={styles.rowNum}>{projectNumber(p)}</span>
+          <span className={styles.rowNum}>{p.sector}</span>
           <span className={styles.rowName}>{p.name}</span>
           <span className={styles.rowCity}>{p.city}</span>
           <span className={styles.rowType}>{p.type}</span>

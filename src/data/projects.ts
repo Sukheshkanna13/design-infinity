@@ -265,7 +265,7 @@ export const HERO_SLIDES: { slug: string; image?: string }[] = [
   { slug: 'dinesh-residence' },
   { slug: 'abid-junaid-villa', image: file('abid-junaid-villa-ecr-chennai', '66') },
 ];
-export const FEATURED_SLUG = 'abid-junaid-villa';
+export const FEATURED_SLUG = 'sathish-villa';
 
 export const getProject = (slug: string) => PROJECTS.find((p) => p.slug === slug);
 export const projectNumber = (p: Project) => String(PROJECTS.indexOf(p) + 1).padStart(2, '0');

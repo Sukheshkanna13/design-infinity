@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { Suspense } from 'react';
 import Reveal from '@/components/ui/Reveal';
 import ContactForm from '@/components/contact/ContactForm';
+import CareersSection from '@/components/careers/CareersSection';
 import RoomCta from '@/components/cta/RoomCta';
 import { SITE } from '@/data/site';
 import styles from './contact.module.css';
@@ -31,6 +32,7 @@ export default function ContactPage() {
           </Reveal>
         </div>
       </section>
+      <CareersSection />
       {/* Same 3D-room scroll section as Home, final CTA returns to the form. */}
       <RoomCta variant="contact" />
     </>

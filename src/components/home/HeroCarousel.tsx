@@ -21,9 +21,8 @@ const slides: Slide[] = HERO_SLIDES.flatMap(({ slug, image }, k) => {
 });
 
 /**
- * Full-bleed hero reel. Slides are stacked; the active one fades in over the outgoing one.
- * Film slides play a short muted clip (poster first, so the frame never flashes empty);
- * stills settle with a slow scale-in. Progress segments track clip time or the still timer.
+ * Full-bleed hero reel. Visual-first canvas showing films and stills cleanly with
+ * only the View Project button and slide progress controls.
  */
 export default function HeroCarousel() {
   const { introDone, menuOpen, navigate, reduced } = useSite();
@@ -71,7 +70,6 @@ export default function HeroCarousel() {
       elapsed.current = 0;
     } else {
       if (introDone && !menuOpen && !document.hidden) elapsed.current += dt;
-      // Films that could not autoplay fall back to their clip length.
       const span = playsFilm(active) ? (active.film!.seconds * 1000) : HERO_MS;
       progress = Math.min(1, elapsed.current / span);
       if (elapsed.current >= span) { go(index + 1); return; }
@@ -135,19 +133,15 @@ export default function HeroCarousel() {
       </div>
 
       <div className={styles.overlay}>
-        <div className={styles.metaStack} aria-live="polite">
-          {slides.map((s, k) => (
-            <div key={s.key} className={styles.meta} data-on={k === index || undefined} aria-hidden={k !== index}>
-              <span className={styles.metaLine}>
-                <span className={styles.rule} />{s.project.type} · {s.project.city}
-                {playsFilm(s) && <span className={styles.badge}>Film</span>}
-              </span>
-              <span className={styles.nameMask}>
-                <TLink href={`/work/${s.project.slug}`} className={styles.name} data-cursor="view" tabIndex={k === index ? 0 : -1}>{s.project.name}</TLink>
-              </span>
-              <TLink href={`/work/${s.project.slug}`} className={styles.view} data-cursor="link" tabIndex={k === index ? 0 : -1}>View project <span>→</span></TLink>
-            </div>
-          ))}
+        <div className={styles.actionSlot}>
+          <TLink
+            href={`/work/${active.project.slug}`}
+            className={styles.view}
+            data-cursor="link"
+            aria-label={`View project: ${active.project.name}`}
+          >
+            View project <span aria-hidden>→</span>
+          </TLink>
         </div>
 
         <div className={styles.controls}>

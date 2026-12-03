@@ -53,7 +53,7 @@ export default function ClientMarquee() {
   return (
     <section ref={root} className={styles.section} aria-label="Clients">
       <Reveal className={styles.head}>
-        <span className="eyebrow eyebrow-rule">Clientele — {CLIENTS.length} brands</span>
+        <span className="eyebrow eyebrow-rule">Clientele — Hospitality, Healthcare & Workplaces</span>
         <h2 className="h2">Trusted by the brands<br />we build for.</h2>
         <p className={styles.lede}>Hospitality groups, hospitals, corporate offices and wellness studios across Chennai, Hosur and Pondicherry.</p>
       </Reveal>

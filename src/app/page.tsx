@@ -6,6 +6,7 @@ import Services from '@/components/services/Services';
 import ProjectGrid from '@/components/home/ProjectGrid';
 import Reviews from '@/components/home/Reviews';
 import JournalTeaser from '@/components/journal/JournalTeaser';
+import CareersSection from '@/components/careers/CareersSection';
 import RoomCta from '@/components/cta/RoomCta';
 import styles from './page.module.css';
 
@@ -24,6 +25,7 @@ export default function HomePage() {
       </section>
       <Reviews />
       <JournalTeaser />
+      <CareersSection />
       <RoomCta />
     </>
   );

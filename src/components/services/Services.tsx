@@ -70,6 +70,7 @@ export default function Services() {
   const st = stepOf(si ? iP : aP, svc.at), g = si * 4 + st;
   const stW = narrow ? vw - 36 : vw * 0.64, stH = narrow ? Math.min(vh * 0.3, 275) : vh - 160;
   const sc = Math.max(0.28, Math.min(stW / 960, stH / 650));
+  const lightFade = si === 0 ? easeInOut(clamp((aP - 0.72) / 0.22)) : easeInOut(clamp((iP - 0.58) / 0.24));
 
   const jump = (i: number, j: number) => {
     const el = root.current;
@@ -90,6 +91,7 @@ export default function Services() {
         }}
       >
         <div className={styles.stage} aria-hidden>
+          <div className={styles.warmGlow} style={{ opacity: lightFade }} />
           <div className={styles.layer} style={{ opacity: 1 - xf, transform: `scale(${1 + 0.18 * xf})` }}>
             {s.vis && xf < 1 && <ArchScene p={aP} sc={sc} mx={s.mx} my={s.my} />}
           </div>

@@ -41,7 +41,20 @@ export function ArchScene({ p, sc, mx = 0, my = 0 }: { p: number; sc: number; mx
   const la = 0.55 * (1 - s), ld = 0.12 * s;
 
   const glz = (arr: Rect[] | undefined, key: string): ReactNode =>
-    arr?.map((g, i) => h('div', { key: key + i, style: P({ left: g[0], top: g[1], width: g[2], height: g[3], backgroundColor: `rgba(16,16,18,${t3.toFixed(3)})`, backgroundImage: `linear-gradient(115deg,rgba(255,255,255,0) 38%,rgba(255,255,255,${(0.14 * t3).toFixed(3)}) 50%,rgba(255,255,255,0) 62%)`, boxShadow: `inset 0 0 0 1px rgba(242,242,239,${(0.3 * t3).toFixed(3)})` }) })) ?? null;
+    arr?.map((g, i) =>
+      h('div', {
+        key: key + i,
+        style: P({
+          left: g[0],
+          top: g[1],
+          width: g[2],
+          height: g[3],
+          backgroundColor: `rgba(${Math.round(16 + 210 * t4 * 0.22)},${Math.round(16 + 178 * t4 * 0.22)},${Math.round(18 + 115 * t4 * 0.22)},${t3.toFixed(3)})`,
+          backgroundImage: `linear-gradient(115deg,rgba(255,255,255,0) 35%,rgba(255,214,148,${(0.24 * t3 * Math.max(0.4, t4)).toFixed(3)}) 50%,rgba(255,255,255,0) 65%)`,
+          boxShadow: `inset 0 0 0 1px rgba(242,242,239,${(0.3 * t3).toFixed(3)})${t4 > 0 ? `, inset 0 0 18px rgba(255,210,140,${(0.28 * t4).toFixed(3)})` : ''}`,
+        }),
+      }),
+    ) ?? null;
 
   const box = (b: ABox, kk: number, C: Tone = CLAY) => {
     const hh = b.drop ? b.h : Math.max(0, b.h * kk), z = b.drop ? (b.z || 0) + (1 - kk) * 150 : b.z || 0, op = b.drop ? kk : clamp(kk * 6);

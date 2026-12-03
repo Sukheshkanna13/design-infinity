@@ -110,14 +110,14 @@ export function InteriorScene({ p, sc, mx = 0, my = 0 }: { p: number; sc: number
     let b = MAT[key];
     if (s) b = mix(b, '#000000', s === 1 ? 0.08 : 0.17);
     const c = mix(LINE[s], b, t3);
-    if (em) return mix(c, '#FFFFFF', 0.65 * t4);
+    if (em) return mix(c, '#FFDF9E', 0.85 * t4);
     return c;
   };
 
   const la = ((0.5 * (1 - t3) + 0.08 * t3) * (1 - 0.55 * t4)).toFixed(3);
   const line = `inset 0 0 0 1px rgba(29,29,31,${la})`;
   const hk = (dl: number) => ease(clamp((t2r - dl) / 0.58));
-  const glow = (a: number) => (t4 > 0 ? `, 0 0 38px 10px rgba(255,255,255,${(a * t4).toFixed(2)})` : '');
+  const glow = (a: number) => (t4 > 0 ? `, 0 0 42px 12px rgba(255,204,128,${(a * t4).toFixed(2)})` : '');
 
   const box = (b: IBox, force?: number, extraFront?: ReactNode, extraLeft?: ReactNode) => {
     const kk = force ?? hk(b.dl || 0);
@@ -196,11 +196,11 @@ export function InteriorScene({ p, sc, mx = 0, my = 0 }: { p: number; sc: number
 
   const wk = hk(0);
   const frame = mix('#D6D6DB', '#2A2A2D', t3);
-  const glass = mix(mix('#FFFFFF', '#E2E2E5', t3), '#F8F8FA', t4);
+  const glass = mix(mix('#FFFFFF', '#E2E2E5', t3), '#FFF4DE', 0.45 * t4);
 
   const wallA = [
     h('div', { key: 'batten', style: P({ left: 530, top: '8%', width: 96, height: '84%', backgroundImage: `repeating-linear-gradient(90deg,rgba(29,29,31,${(0.11 * t3).toFixed(3)}) 0 2px,transparent 2px 10px)`, boxShadow: line }) }),
-    h('div', { key: 'cove', style: P({ left: 178, top: '6%', width: 184, height: 6, background: col('shade', 0, true), boxShadow: line + glow(0.6) }) }),
+    h('div', { key: 'cove', style: P({ left: 178, top: '6%', width: 184, height: 6, background: col('shade', 0, true), boxShadow: line + glow(0.75) }) }),
   ];
 
   const wallB = [
@@ -217,9 +217,9 @@ export function InteriorScene({ p, sc, mx = 0, my = 0 }: { p: number; sc: number
       key: 'pool',
       style: P({
         inset: 0,
-        opacity: 0.6 * t4,
+        opacity: 0.72 * t4,
         background:
-          'radial-gradient(ellipse at 240px 280px,rgba(255,255,255,.45),transparent 180px),radial-gradient(ellipse at 516px 268px,rgba(255,255,255,.32),transparent 150px),radial-gradient(ellipse at 270px 44px,rgba(255,255,255,.38),transparent 130px)',
+          'radial-gradient(ellipse at 240px 280px,rgba(255,208,136,.36),transparent 185px),radial-gradient(ellipse at 516px 268px,rgba(255,208,136,.24),transparent 150px),radial-gradient(ellipse at 270px 44px,rgba(255,204,128,.32),transparent 140px)',
       }),
     }),
   ]);

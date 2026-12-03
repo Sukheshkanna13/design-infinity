@@ -15,7 +15,14 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;
   const post = getPost(slug);
-  return post ? { title: post.title, description: post.lede } : {};
+  return post
+    ? {
+        title: post.title,
+        description: post.lede,
+        keywords: post.keywords,
+        openGraph: { title: post.title, description: post.lede, images: [post.cover] },
+      }
+    : {};
 }
 
 export default async function PostPage({ params }: Params) {
@@ -35,7 +42,7 @@ export default async function PostPage({ params }: Params) {
             <p className={styles.lede}>{post.lede}</p>
           </Reveal>
           <Reveal className={styles.cover}>
-            <Media src={post.cover} alt="" priority label="Article image to come" />
+            <Media src={post.cover} alt={post.title} priority label="Article image to come" />
           </Reveal>
           <div className={styles.bodyGrid}>
             <Reveal className={styles.byline}>

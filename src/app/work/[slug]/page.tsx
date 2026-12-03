@@ -4,7 +4,7 @@ import TLink from '@/components/site/TLink';
 import Reveal from '@/components/ui/Reveal';
 import Media from '@/components/ui/Media';
 import ProjectGallery from '@/components/project/ProjectGallery';
-import { PROJECTS, getProject, projectDetails, projectNumber } from '@/data/projects';
+import { PROJECTS, getProject, projectDetails } from '@/data/projects';
 import styles from './project.module.css';
 
 type Params = { params: Promise<{ slug: string }> };
@@ -36,7 +36,7 @@ export default async function ProjectPage({ params }: Params) {
         <TLink href="/work" className={`text-link ${styles.back}`}>← All work</TLink>
         <div className={styles.heroText}>
           <div className={styles.heroTitle}>
-            <span className={styles.kicker}>Project {projectNumber(p)} / {PROJECTS.length} — {p.type}</span>
+            <span className={styles.kicker}>{p.sector} — {p.type}</span>
             <h1>{p.name}</h1>
           </div>
           <span className={styles.kicker}>{p.city}</span>

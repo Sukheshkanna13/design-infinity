@@ -87,7 +87,7 @@ export default function ContactForm() {
           onChange={set('phone')}
           inputMode="tel"
           autoComplete="tel"
-          placeholder="+91 98843 44501"
+          placeholder="+91 99999 99999"
           required
           aria-required="true"
           aria-invalid={!!err.phone}

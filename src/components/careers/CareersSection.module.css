@@ -1,0 +1,53 @@
+.section { padding: clamp(100px, 11vw, 170px) var(--gutter); border-top: 1px solid rgba(242, 242, 239, 0.12); }
+.inner { max-width: 1400px; margin: 0 auto; display: flex; flex-direction: column; gap: clamp(44px, 5vw, 72px); }
+.head { display: flex; flex-direction: column; gap: 22px; max-width: 780px; }
+.lede { font-size: 16px; line-height: 1.78; color: var(--muted); text-wrap: pretty; }
+
+.layout { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: clamp(32px, 5vw, 72px); align-items: start; }
+
+.roles { display: flex; flex-direction: column; gap: 14px; }
+.roleCard {
+  display: flex; flex-direction: column; gap: 14px;
+  padding: 22px 24px; border: 1px solid var(--line); background: rgba(20, 20, 22, 0.5);
+  transition: border-color 0.4s, background-color 0.4s;
+}
+.roleCard[data-on] { border-color: var(--ink); background: var(--surface); }
+.roleSelect { display: flex; flex-direction: column; align-items: stretch; gap: 10px; text-align: left; }
+.roleMeta { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px 16px; }
+.exp { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--soft); }
+.roleTitle { font-size: clamp(20px, 2.2vw, 28px); font-weight: 300; letter-spacing: -0.02em; color: var(--ink); }
+.roleDesc { font-size: 14px; line-height: 1.68; color: var(--muted); text-wrap: pretty; }
+
+.directLinks { display: flex; flex-wrap: wrap; gap: 12px 24px; padding-top: 12px; border-top: 1px solid var(--line); }
+.directLink { font-size: 11px; font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase; color: var(--soft); transition: color 0.3s; }
+.directLink:hover { color: var(--ink); }
+
+.applyBox {
+  display: flex; flex-direction: column; gap: 20px;
+  padding: clamp(24px, 3vw, 40px); border: 1px solid var(--line); background: var(--surface);
+}
+.applyTitle { font-size: clamp(24px, 2.5vw, 34px); font-weight: 300; letter-spacing: -0.03em; line-height: 1.15; }
+
+.form { display: flex; flex-direction: column; gap: 22px; }
+.row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.field { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.field input, .field textarea {
+  width: 100%; background: transparent; border: 0; border-bottom: 1px solid var(--line-2); border-radius: 0;
+  padding: 10px 0; font-size: 16px; font-weight: 300; outline: none; transition: border-color 0.3s;
+}
+.field textarea { line-height: 1.55; resize: vertical; }
+.field input:focus, .field textarea:focus { border-bottom-color: var(--ink); }
+.field input[aria-invalid='true'], .field textarea[aria-invalid='true'] { border-bottom-color: var(--error); }
+.err { font-size: 12.5px; color: var(--error); line-height: 1.35; }
+
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding-top: 6px; }
+.ready { font-size: 13px; line-height: 1.6; color: var(--soft); }
+.ready a { text-decoration: underline; text-underline-offset: 4px; color: var(--ink); }
+
+@media (max-width: 960px) {
+  .layout { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  .row { grid-template-columns: minmax(0, 1fr); }
+  .actions :global(.btn) { width: 100%; justify-content: center; }
+}

@@ -8,7 +8,7 @@ export default function PostCard({ post, featured = false }: { post: Post; featu
     <TLink href={`/journal/${post.slug}`} className={featured ? styles.feature : styles.card} data-cursor="view">
       <span className={styles.media}>
         <span className={styles.mediaInner}>
-          <Media src={post.cover} alt="" sizes={featured ? '(max-width: 900px) 100vw, 50vw' : '(max-width: 700px) 100vw, 33vw'} label="Article image to come" />
+          <Media src={post.cover} alt={post.title} sizes={featured ? '(max-width: 900px) 100vw, 50vw' : '(max-width: 700px) 100vw, 33vw'} label="Article image to come" />
         </span>
       </span>
       <span className={styles.body}>

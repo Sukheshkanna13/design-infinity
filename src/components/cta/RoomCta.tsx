@@ -3,8 +3,16 @@ import { useRef, useState } from 'react';
 import TLink from '@/components/site/TLink';
 import { useSite } from '@/components/site/SiteProvider';
 import { RoomScene, PALETTES } from './roomScene';
-import { PROJECT_TYPES_FOR_FORM } from '@/data/site';
-import { buildWhatsAppUrl, formatWhatsAppEnquiry, validateEnquiry, type EnquiryErrors } from '@/lib/enquiry';
+import { OPEN_ROLES, PROJECT_TYPES_FOR_FORM } from '@/data/site';
+import {
+  buildCareerMailtoUrl,
+  buildWhatsAppUrl,
+  formatCareerWhatsApp,
+  formatWhatsAppEnquiry,
+  validateCareerApplication,
+  validateEnquiry,
+  type EnquiryErrors,
+} from '@/lib/enquiry';
 import { useFrame, useViewport } from '@/lib/hooks';
 import { clamp, easeInOut, mixHex } from '@/lib/motion';
 import { scrollToY } from '@/lib/scroll';
@@ -14,13 +22,12 @@ const STAGES = [
   { label: 'Brief', title: 'Share your layout.', sub: 'Begin with a floor plan, a bare shell or an empty plot — one studio carries your project from concept to site.' },
   { label: 'Scale', title: 'Settled in 3D first.', sub: 'Proportion, storage clearances and circulation lines are locked in full scale before work begins on site.' },
   { label: 'Palette', title: 'Choose your mood.', sub: 'Switch timber, upholstery and stone palettes below to test what fits your home.' },
-  { label: 'Site', title: 'Built across 4 cities.', sub: 'Dedicated working drawings, curated sourcing and site supervision across Chennai, Bangalore, Erode and Yercaud.' },
+  { label: 'Site', title: 'Built across 4 cities.', sub: 'Dedicated working drawings, curated sourcing and site supervision across Chennai, Bangalore, Hosur and Pondicherry.' },
   { label: 'Connect', title: 'Book via WhatsApp.', sub: 'Send your brief and chosen palette straight to our design desk.' },
 ];
 
 /**
- * Closing 3D-room configurator & WhatsApp brief section.
- * Reused at the bottom of Home and Contact with stage-aware content and validation.
+ * Closing 3D-room configurator & dual Project / Careers WhatsApp + Mail CTA.
  */
 export default function RoomCta({ variant = 'home' }: { variant?: 'home' | 'contact' }) {
   const { reduced } = useSite();
@@ -30,10 +37,10 @@ export default function RoomCta({ variant = 'home' }: { variant?: 'home' | 'cont
   const [s, setS] = useState({ p: 0, mx: 0, my: 0, vis: false });
   const [pal, setPal] = useState(0);
 
-  const [form, setForm] = useState({ name: '', phone: '', type: 'Apartment', msg: '' });
+  const [intent, setIntent] = useState<'project' | 'career'>('project');
+  const [form, setForm] = useState({ name: '', phone: '', type: 'Apartment', role: OPEN_ROLES[0].title, msg: '' });
   const [err, setErr] = useState<EnquiryErrors>({});
-  const [waUrl, setWaUrl] = useState('');
-  const [sent, setSent] = useState(false);
+  const [links, setLinks] = useState<{ waUrl?: string; mailUrl?: string }>({});
 
   const narrow = vw < 760;
 
@@ -56,9 +63,9 @@ export default function RoomCta({ variant = 'home' }: { variant?: 'home' | 'cont
   const p = s.p;
   const stage = Math.min(4, Math.floor(p * 5 + 1e-4));
   const t4 = easeInOut(clamp((p - 0.6) / 0.15));
-  const stageMaxH = stage === 4 && narrow ? Math.min(vh * 0.21, 175) : Math.min(vh * 0.29, 250);
+  const stageMaxH = stage === 4 && narrow ? Math.min(vh * 0.19, 160) : Math.min(vh * 0.29, 250);
   const stW = narrow ? vw - 36 : vw * 0.64, stH = narrow ? stageMaxH : vh - 150;
-  const sc = Math.max(0.26, Math.min(stW / 960, stH / 650));
+  const sc = Math.max(0.25, Math.min(stW / 960, stH / 650));
 
   const jump = (i: number) => {
     const el = root.current;
@@ -70,12 +77,23 @@ export default function RoomCta({ variant = 'home' }: { variant?: 'home' | 'cont
   const setField = (k: 'name' | 'phone' | 'msg') => (e: React.ChangeEvent<HTMLInputElement>) => {
     const v = e.target.value;
     setForm((prev) => ({ ...prev, [k]: v }));
-    setErr((prev) => ({ ...prev, [k]: undefined }));
-    if (sent) setSent(false);
+    setErr((prev) => ({ ...prev, [k]: undefined, note: undefined }));
+    if (links.waUrl || links.mailUrl) setLinks({});
   };
 
-  const submitWhatsApp = (e: React.FormEvent) => {
-    e.preventDefault();
+  const handleAction = (channel: 'whatsapp' | 'mail') => {
+    if (intent === 'career') {
+      const er = validateCareerApplication({ name: form.name, phone: form.phone, role: form.role, note: form.msg });
+      setErr(er);
+      if (Object.keys(er).length) return;
+      const waUrl = buildWhatsAppUrl(formatCareerWhatsApp({ name: form.name, phone: form.phone, role: form.role, note: form.msg }));
+      const mailUrl = buildCareerMailtoUrl({ name: form.name, phone: form.phone, role: form.role, note: form.msg });
+      setLinks({ waUrl, mailUrl });
+      if (channel === 'mail') window.location.href = mailUrl;
+      else window.open(waUrl, '_blank', 'noopener,noreferrer');
+      return;
+    }
+
     const er = validateEnquiry(
       { name: form.name, phone: form.phone, type: form.type, msg: form.msg },
       { requireType: true, requireMsg: true, minMsgLength: 6 },
@@ -83,17 +101,14 @@ export default function RoomCta({ variant = 'home' }: { variant?: 'home' | 'cont
     setErr(er);
     if (Object.keys(er).length) return;
 
-    const chosenPalette = PALETTES[pal].name;
-    const text = formatWhatsAppEnquiry({
+    const url = buildWhatsAppUrl(formatWhatsAppEnquiry({
       name: form.name,
       phone: form.phone,
       type: form.type,
-      palette: chosenPalette,
+      palette: PALETTES[pal].name,
       msg: form.msg,
-    });
-    const url = buildWhatsAppUrl(text);
-    setWaUrl(url);
-    setSent(true);
+    }));
+    setLinks({ waUrl: url });
     window.open(url, '_blank', 'noopener,noreferrer');
   };
 
@@ -121,8 +136,8 @@ export default function RoomCta({ variant = 'home' }: { variant?: 'home' | 'cont
             {STAGES.map((st, i) => (
               <div key={st.label} className={styles.stageText} data-state={i === stage ? 'on' : i < stage ? 'past' : 'next'} aria-hidden={i !== stage}>
                 <span className="eyebrow">0{i + 1} — {st.label}</span>
-                <h2>{i === 4 && variant === 'contact' ? 'Quick WhatsApp note.' : st.title}</h2>
-                <p>{i === 4 && variant === 'contact' ? 'Type a short message below to jump straight to WhatsApp, or return to the full form above.' : st.sub}</p>
+                <h2>{i === 4 && intent === 'career' ? 'Join Design Infinity.' : i === 4 && variant === 'contact' ? 'Quick WhatsApp note.' : st.title}</h2>
+                <p>{i === 4 && intent === 'career' ? 'Send your role application directly to our hiring email or studio WhatsApp.' : i === 4 && variant === 'contact' ? 'Type a short message below to jump straight to WhatsApp, or return to the full form above.' : st.sub}</p>
               </div>
             ))}
           </div>
@@ -143,7 +158,32 @@ export default function RoomCta({ variant = 'home' }: { variant?: 'home' | 'cont
           )}
 
           {stage === 4 && (
-            <form className={styles.quickForm} onSubmit={submitWhatsApp} noValidate>
+            <form
+              className={styles.quickForm}
+              onSubmit={(e) => { e.preventDefault(); handleAction('whatsapp'); }}
+              noValidate
+            >
+              <div className={styles.intentSwitch} role="tablist" aria-label="Enquiry or Career">
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={intent === 'project'}
+                  data-on={intent === 'project' || undefined}
+                  onClick={() => { setIntent('project'); setErr({}); setLinks({}); }}
+                >
+                  Project brief
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={intent === 'career'}
+                  data-on={intent === 'career' || undefined}
+                  onClick={() => { setIntent('career'); setErr({}); setLinks({}); }}
+                >
+                  Careers & roles
+                </button>
+              </div>
+
               <div className={styles.quickRow}>
                 <label className={styles.quickField}>
                   <input
@@ -161,7 +201,7 @@ export default function RoomCta({ variant = 'home' }: { variant?: 'home' | 'cont
                   <input
                     value={form.phone}
                     onChange={setField('phone')}
-                    placeholder="Mobile (10 digits) *"
+                    placeholder="+91 99999 99999 *"
                     inputMode="tel"
                     autoComplete="tel"
                     aria-label="Mobile number"
@@ -172,41 +212,64 @@ export default function RoomCta({ variant = 'home' }: { variant?: 'home' | 'cont
                 </label>
               </div>
 
-              <div className={styles.typePills} role="group" aria-label="Project type">
-                {PROJECT_TYPES_FOR_FORM.map((t) => (
-                  <button
-                    key={t}
-                    type="button"
-                    data-on={form.type === t || undefined}
-                    aria-pressed={form.type === t}
-                    onClick={() => {
-                      setForm((prev) => ({ ...prev, type: t }));
-                      setErr((prev) => ({ ...prev, type: undefined }));
-                    }}
-                  >
-                    {t}
-                  </button>
-                ))}
-              </div>
-              {err.type && <span className={styles.quickErr} role="alert">{err.type}</span>}
+              {intent === 'project' ? (
+                <div className={styles.typePills} role="group" aria-label="Project type">
+                  {PROJECT_TYPES_FOR_FORM.map((t) => (
+                    <button
+                      key={t}
+                      type="button"
+                      data-on={form.type === t || undefined}
+                      aria-pressed={form.type === t}
+                      onClick={() => {
+                        setForm((prev) => ({ ...prev, type: t }));
+                        setErr((prev) => ({ ...prev, type: undefined }));
+                      }}
+                    >
+                      {t}
+                    </button>
+                  ))}
+                </div>
+              ) : (
+                <div className={styles.typePills} role="group" aria-label="Open role">
+                  {OPEN_ROLES.map((r) => (
+                    <button
+                      key={r.id}
+                      type="button"
+                      data-on={form.role === r.title || undefined}
+                      aria-pressed={form.role === r.title}
+                      onClick={() => {
+                        setForm((prev) => ({ ...prev, role: r.title }));
+                        setErr((prev) => ({ ...prev, role: undefined }));
+                      }}
+                    >
+                      {r.title.replace(' & Spatial Designer', '')}
+                    </button>
+                  ))}
+                </div>
+              )}
+              {(err.type || err.role) && <span className={styles.quickErr} role="alert">{err.type || err.role}</span>}
 
               <label className={styles.quickField}>
                 <input
                   value={form.msg}
                   onChange={setField('msg')}
-                  placeholder={`Message for WhatsApp (${PALETTES[pal].name}) *`}
-                  aria-label="Message for WhatsApp"
+                  placeholder={intent === 'career' ? `Portfolio link & experience (${form.role}) *` : `Message for WhatsApp (${PALETTES[pal].name}) *`}
+                  aria-label={intent === 'career' ? 'Portfolio link and experience' : 'Message for WhatsApp'}
                   aria-required="true"
-                  aria-invalid={!!err.msg}
+                  aria-invalid={!!(err.msg || err.note)}
                 />
-                {err.msg && <span className={styles.quickErr} role="alert">{err.msg}</span>}
+                {(err.msg || err.note) && <span className={styles.quickErr} role="alert">{err.msg || err.note}</span>}
               </label>
 
               <div className={styles.actions}>
                 <button type="submit" className="btn btn-solid">
                   Send via WhatsApp <span>↗</span>
                 </button>
-                {variant === 'contact' ? (
+                {intent === 'career' ? (
+                  <button type="button" className="btn btn-ghost" onClick={() => handleAction('mail')}>
+                    Apply via Email <span>↗</span>
+                  </button>
+                ) : variant === 'contact' ? (
                   <button type="button" className="btn btn-ghost" onClick={() => scrollToY(0)}>
                     Full form <span>↑</span>
                   </button>
@@ -217,9 +280,12 @@ export default function RoomCta({ variant = 'home' }: { variant?: 'home' | 'cont
                 )}
               </div>
 
-              {sent && waUrl && (
+              {(links.waUrl || links.mailUrl) && (
                 <p className={styles.waReady}>
-                  Message loaded for WhatsApp — <a href={waUrl} target="_blank" rel="noreferrer">open chat now ↗</a>
+                  Message loaded —{' '}
+                  {links.waUrl && <a href={links.waUrl} target="_blank" rel="noreferrer">open WhatsApp ↗</a>}
+                  {links.waUrl && links.mailUrl && ' · '}
+                  {links.mailUrl && <a href={links.mailUrl}>open email ↗</a>}
                 </p>
               )}
             </form>

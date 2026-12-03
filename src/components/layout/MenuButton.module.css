@@ -23,4 +23,19 @@
 .l2 { top: 22px; }
 .btn:not([data-open]):hover .l2 { transform: scaleX(0.55); }
 .btn[data-open] .l1 { transform: translateY(3px) rotate(45deg); }
-.btn[data-open] .l2 { transform: translateY(-3px) rotate(-45deg); }
+@media (max-width: 640px) {
+  .btn { height: 40px; padding: 0 4px 0 14px; gap: 10px; }
+  .icon { width: 32px; height: 32px; }
+  .l1, .l2 { left: 9px; width: 14px; }
+  .l1 { top: 12px; }
+  .l2 { top: 18px; }
+  .roll { font-size: 10px; letter-spacing: 0.2em; }
+}
+@media (max-width: 460px) {
+  .btn { height: 36px; padding: 0 3px 0 12px; gap: 8px; }
+  .icon { width: 28px; height: 28px; }
+  .l1, .l2 { left: 8px; width: 12px; }
+  .l1 { top: 10px; }
+  .l2 { top: 16px; }
+  .roll { font-size: 9px; letter-spacing: 0.14em; }
+}
