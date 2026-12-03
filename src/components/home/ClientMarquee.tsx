@@ -82,7 +82,7 @@ function Logo({ c, hidden }: { c: Client; hidden: boolean }) {
   const inner = (
     <>
       <span className={styles.logo}>
-        <Image src={c.logo} alt={hidden ? '' : c.name} fill sizes="200px" className={styles.img} />
+        <Image src={c.logo} alt={hidden ? '' : c.name} fill sizes="200px" loading="eager" className={styles.img} />
       </span>
       <span className={styles.caption}>
         <span>{c.name}</span>
