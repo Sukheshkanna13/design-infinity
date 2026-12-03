@@ -11,6 +11,7 @@
 .founderName { font-size: clamp(30px, 3.2vw, 48px); font-weight: 300; letter-spacing: -0.03em; line-height: 1.1; }
 .portraitWrap { position: relative; padding: clamp(18px, 2vw, 30px); }
 .portrait { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: var(--surface); }
+.portrait img { object-position: 50% 25%; }
 .corner { position: absolute; width: 30px; height: 30px; border: 0 solid rgba(242, 242, 239, 0.5); }
 .corner[data-pos='tl'] { left: 0; top: 0; border-left-width: 1px; border-top-width: 1px; }
 .corner[data-pos='tr'] { right: 0; top: 0; border-right-width: 1px; border-top-width: 1px; }

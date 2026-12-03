@@ -13,8 +13,8 @@ export const SITE = {
   google: 'https://www.google.com/search?q=Design+Infinity+Chennai',
   rating: 4.9,
   reviewCount: 137,
-  // Name from the studio's own film credits. TODO: portrait (public/studio/founder.jpg)
-  founder: { name: 'Ar. Sivaraman Arunachalam', role: 'Founder & principal architect', photo: undefined as string | undefined },
+  // Name from the studio's own film credits.
+  founder: { name: 'Ar. Sivaraman Arunachalam', role: 'Founder & principal architect', photo: '/studio/founder.jpg' },
   quote: 'Every material, colour and finish is researched together, so the space reflects the people who live in it.',
   stats: [
     { label: 'Years in practice', value: 12 },
