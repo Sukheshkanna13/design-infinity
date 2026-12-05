@@ -21,6 +21,7 @@ export default function Footer() {
           <a href={SITE.phoneHref}>{SITE.phone}</a>
           <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
           <a href={SITE.whatsappDefaultUrl} target="_blank" rel="noreferrer">WhatsApp ↗</a>
+          <TLink href="/contact#careers">Careers ↗</TLink>
         </div>
       </div>
       <div className={styles.word} aria-hidden><b>DESIGN</b><span>INFINITY</span></div>

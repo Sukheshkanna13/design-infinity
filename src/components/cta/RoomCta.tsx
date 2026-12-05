@@ -38,6 +38,8 @@ export default function RoomCta({ variant = 'home' }: { variant?: 'home' | 'cont
   const [pal, setPal] = useState(0);
 
   const [intent, setIntent] = useState<'project' | 'career'>('project');
+  const allowCareers = variant === 'contact';
+  const activeIntent = allowCareers ? intent : 'project';
   const [form, setForm] = useState({ name: '', phone: '', type: 'Apartment', role: OPEN_ROLES[0].title, msg: '' });
   const [err, setErr] = useState<EnquiryErrors>({});
   const [links, setLinks] = useState<{ waUrl?: string; mailUrl?: string }>({});
@@ -82,7 +84,7 @@ export default function RoomCta({ variant = 'home' }: { variant?: 'home' | 'cont
   };
 
   const handleAction = (channel: 'whatsapp' | 'mail') => {
-    if (intent === 'career') {
+    if (activeIntent === 'career') {
       const er = validateCareerApplication({ name: form.name, phone: form.phone, role: form.role, note: form.msg });
       setErr(er);
       if (Object.keys(er).length) return;
@@ -136,8 +138,8 @@ export default function RoomCta({ variant = 'home' }: { variant?: 'home' | 'cont
             {STAGES.map((st, i) => (
               <div key={st.label} className={styles.stageText} data-state={i === stage ? 'on' : i < stage ? 'past' : 'next'} aria-hidden={i !== stage}>
                 <span className="eyebrow">0{i + 1} — {st.label}</span>
-                <h2>{i === 4 && intent === 'career' ? 'Join Design Infinity.' : i === 4 && variant === 'contact' ? 'Quick WhatsApp note.' : st.title}</h2>
-                <p>{i === 4 && intent === 'career' ? 'Send your role application directly to our hiring email or studio WhatsApp.' : i === 4 && variant === 'contact' ? 'Type a short message below to jump straight to WhatsApp, or return to the full form above.' : st.sub}</p>
+                <h2>{i === 4 && activeIntent === 'career' ? 'Join Design Infinity.' : i === 4 && variant === 'contact' ? 'Quick WhatsApp note.' : st.title}</h2>
+                <p>{i === 4 && activeIntent === 'career' ? 'Send your role application directly to our hiring email or studio WhatsApp.' : i === 4 && variant === 'contact' ? 'Type a short message below to jump straight to WhatsApp, or return to the full form above.' : st.sub}</p>
               </div>
             ))}
           </div>
@@ -163,26 +165,28 @@ export default function RoomCta({ variant = 'home' }: { variant?: 'home' | 'cont
               onSubmit={(e) => { e.preventDefault(); handleAction('whatsapp'); }}
               noValidate
             >
-              <div className={styles.intentSwitch} role="tablist" aria-label="Enquiry or Career">
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={intent === 'project'}
-                  data-on={intent === 'project' || undefined}
-                  onClick={() => { setIntent('project'); setErr({}); setLinks({}); }}
-                >
-                  Project brief
-                </button>
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={intent === 'career'}
-                  data-on={intent === 'career' || undefined}
-                  onClick={() => { setIntent('career'); setErr({}); setLinks({}); }}
-                >
-                  Careers & roles
-                </button>
-              </div>
+              {allowCareers && (
+                <div className={styles.intentSwitch} role="tablist" aria-label="Enquiry or Career">
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={activeIntent === 'project'}
+                    data-on={activeIntent === 'project' || undefined}
+                    onClick={() => { setIntent('project'); setErr({}); setLinks({}); }}
+                  >
+                    Project brief
+                  </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={activeIntent === 'career'}
+                    data-on={activeIntent === 'career' || undefined}
+                    onClick={() => { setIntent('career'); setErr({}); setLinks({}); }}
+                  >
+                    Careers & roles
+                  </button>
+                </div>
+              )}
 
               <div className={styles.quickRow}>
                 <label className={styles.quickField}>
@@ -212,7 +216,7 @@ export default function RoomCta({ variant = 'home' }: { variant?: 'home' | 'cont
                 </label>
               </div>
 
-              {intent === 'project' ? (
+              {activeIntent === 'project' ? (
                 <div className={styles.typePills} role="group" aria-label="Project type">
                   {PROJECT_TYPES_FOR_FORM.map((t) => (
                     <button
@@ -253,8 +257,8 @@ export default function RoomCta({ variant = 'home' }: { variant?: 'home' | 'cont
                 <input
                   value={form.msg}
                   onChange={setField('msg')}
-                  placeholder={intent === 'career' ? `Portfolio link & experience (${form.role}) *` : `Message for WhatsApp (${PALETTES[pal].name}) *`}
-                  aria-label={intent === 'career' ? 'Portfolio link and experience' : 'Message for WhatsApp'}
+                  placeholder={activeIntent === 'career' ? `Portfolio link & experience (${form.role}) *` : `Message for WhatsApp (${PALETTES[pal].name}) *`}
+                  aria-label={activeIntent === 'career' ? 'Portfolio link and experience' : 'Message for WhatsApp'}
                   aria-required="true"
                   aria-invalid={!!(err.msg || err.note)}
                 />
@@ -265,7 +269,7 @@ export default function RoomCta({ variant = 'home' }: { variant?: 'home' | 'cont
                 <button type="submit" className="btn btn-solid">
                   Send via WhatsApp <span>↗</span>
                 </button>
-                {intent === 'career' ? (
+                {activeIntent === 'career' ? (
                   <button type="button" className="btn btn-ghost" onClick={() => handleAction('mail')}>
                     Apply via Email <span>↗</span>
                   </button>

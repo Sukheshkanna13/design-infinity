@@ -11,8 +11,17 @@
 .founderName { font-size: clamp(28px, 3vw, 44px); font-weight: 300; letter-spacing: -0.03em; line-height: 1.1; }
 .founderBio { max-width: 580px; font-size: 14.5px; line-height: 1.78; color: var(--muted); text-wrap: pretty; }
 .portraitWrap { position: relative; padding: clamp(18px, 2vw, 30px); }
-.portrait { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: var(--surface); }
-.portrait img { object-position: 50% 25%; }
+.portrait { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: var(--surface); cursor: pointer; }
+.portraitLayer { position: absolute; inset: 0; transition: transform 0.9s var(--ease-out), filter 0.7s var(--ease-out); }
+.portraitMono img { object-position: 50% 25%; filter: grayscale(1) contrast(1.06) brightness(0.95); transition: filter 0.7s var(--ease-out), transform 0.9s var(--ease-out); }
+.portrait:hover .portraitMono img, .portrait[data-color] .portraitMono img { filter: grayscale(0) contrast(1) brightness(1); transform: scale(1.02); }
+.portraitLens {
+  pointer-events: none; opacity: 0; transition: opacity 0.45s var(--ease-out);
+  -webkit-mask-image: radial-gradient(circle 200px at var(--mx, 50%) var(--my, 50%), #000 0%, rgba(0, 0, 0, 0.5) 55%, transparent 100%);
+  mask-image: radial-gradient(circle 200px at var(--mx, 50%) var(--my, 50%), #000 0%, rgba(0, 0, 0, 0.5) 55%, transparent 100%);
+}
+.portraitLens img { object-position: 50% 25%; }
+.portraitLens[data-hot] { opacity: 1; }
 .corner { position: absolute; width: 30px; height: 30px; border: 0 solid rgba(242, 242, 239, 0.5); }
 .corner[data-pos='tl'] { left: 0; top: 0; border-left-width: 1px; border-top-width: 1px; }
 .corner[data-pos='tr'] { right: 0; top: 0; border-right-width: 1px; border-top-width: 1px; }

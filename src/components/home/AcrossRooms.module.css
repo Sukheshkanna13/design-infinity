@@ -35,5 +35,7 @@
 .cap > span:last-child { color: var(--muted-2); white-space: nowrap; }
 .cap [data-empty] { color: #8e8e93; }
 @media (max-width: 759px) {
+  .head { flex-wrap: wrap; justify-content: space-between; gap: 8px 14px; white-space: normal; }
+  .rule { display: none; }
   .colorLens { display: none; }
 }

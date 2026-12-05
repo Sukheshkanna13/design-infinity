@@ -1,6 +1,6 @@
 import Reveal from '@/components/ui/Reveal';
 import CountUp from '@/components/ui/CountUp';
-import Media from '@/components/ui/Media';
+import FounderPortrait from './FounderPortrait';
 import { SITE } from '@/data/site';
 import styles from './Proof.module.css';
 
@@ -36,9 +36,7 @@ export default function Proof() {
           <span className={styles.corner} data-pos="tr" />
           <span className={styles.corner} data-pos="bl" />
           <span className={styles.corner} data-pos="br" />
-          <div className={styles.portrait}>
-            <Media src={SITE.founder.photo} alt={SITE.founder.name} sizes="(max-width: 900px) 100vw, 45vw" label="Founder portrait to come" />
-          </div>
+          <FounderPortrait src={SITE.founder.photo} name={SITE.founder.name} />
         </Reveal>
       </div>
     </section>

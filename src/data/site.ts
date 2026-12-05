@@ -84,7 +84,7 @@ export const NAV = [
   { href: '/services', label: 'Services', scene: 'arch' as const },
   { href: '/journal', label: 'Journal', scene: 'room' as const },
   { href: '/contact', label: 'Contact', scene: 'interior' as const },
-  { href: '/#careers', label: 'Careers', scene: 'arch' as const },
+  { href: '/contact#careers', label: 'Careers', scene: 'arch' as const },
 ];
 
 export const PROJECT_TYPES_FOR_FORM = ['Apartment', 'Independent home', 'Villa', 'Commercial'] as const;
