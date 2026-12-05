@@ -256,7 +256,7 @@ export type Filter = (typeof FILTERS)[number];
 export const HERO_SLIDES: { slug: string; image?: string }[] = [
   { slug: 'abid-junaid-villa' },
   { slug: 'sathish-villa' },
-  { slug: 'imagnum-corporate-office' },
+  { slug: 'abid-junaid-villa' },
   { slug: 'pasta-bar-veneto' },
   { slug: 'pep-and-lip' },
   { slug: 'olam-corporate-office' },
